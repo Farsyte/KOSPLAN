@@ -1,0 +1,190 @@
+KOSPLAN: Mission Plan Manager for kOS on Kerbal Space Program
+
+This project is intended to be a "green field"
+implementaion of a Mission Plan Manager for the kOS
+add-on for Kerbal Space Program.
+
+* What is a Mission Plan Manager?
+
+The primary task of the Mission Plan Manager is to
+handle the execution of a Mission Plan during a flight.
+
+This implies the ability to construct the mission plan
+from a sequence of steps, to keep track of which step is
+currently being executed, and to run the proper steps at
+the proper time during the mission.
+
+* What is a Mission Plan?
+
+At its core, a Mission Plan is simply a linear list of
+Mission Steps, each of which encapsulates some kOS code
+to be executed on the vessel. Generally the code from
+each step is executed repeatedly until it signals that
+its job is done, then the next step is executed.
+
+* What is a Mission Step?
+
+A mission step is a kOS function that runs during a
+specific part of the mission, usually performing some
+computations and making some decisions. Two important
+decisions are how long to delay after the function
+returns, and which step to run next.
+
+If a given Step of a mission may take a long time, the
+associated function must be able to handle being
+"restarted" in the middle of that part of the mission.
+This is easy if the functions are kept simple and fast,
+with no "blocking" operations.
+
+This also means that if a step says "call me back in ten
+minutes" it must provide predictable and acceptable
+results when called back after one minute, or if not
+called back until twenty minutes later.
+
+A mechanism is provided to allow mission plans to
+contain loops and branches.
+
+* What is Persistant Data?
+
+For some missions, the processor might boot up when we
+roll it out onto the launchpad, and keep running until
+we recover the vessel at the end of the missions. But
+this is not always true; so when the Mission Plan
+Manager starts up, it needs to remember what step of the
+mission it was doing.
+
+If we have a variable (such as "which step are we on?")
+that we want to remember across a reboot, we need to
+record its value to vessel storage when it changes, and
+we need to be able to recover its value from vessel
+storage when we need it.
+
+Higher level work might require variables with values
+that are retained across "revert" and "load from save"
+operations, such as parameters and results for projects
+involving many launches with just slightly different
+configurations.
+
+The support package for nonvolatile storage allows
+specification of whether we are persisting across revert
+and load operations or just across reboots of the kOS
+processor.
+
+* What is a Package Manager?
+
+Since we are trying to make code that can be re-used in multiple
+missions, this means we have a library somewhere that has a collection
+of files; and a way to pick the code we want out of the libary so we
+can re-use it.
+
+This applies not only to existing Mission Steps, but to all of the
+various functions, subroutines, methods, whatever you want to call
+them, that provide well-defined services to those steps, to the
+management code, and to the custom mission code itself.
+
+The Package Manager is most visible as the IMPORT function that is
+called to cause a package to be loaded.
+
+** What is a Package?
+
+A package is a collection of kOS code that as a
+collection provides well-defined related services
+delivered via function delegates added to the global
+namespace.
+
+** IMPORT("packagename").
+
+This directive includes the named package in the
+currently running kOS program image. Once a package is
+imported, additional invocations of import will have no
+effect.
+
+Packages are encouraged to minimize the work done when
+they are imported, beyond simple initialization of the
+package state and establishing their public interfaces.
+
+** Circular Dependencies
+
+While circular dependencies are not recommended, the
+package manager behaves predictably: each package will
+be started precisely once.
+
+** Local Storage vs Archive Connectivity
+
+Until the most advanced kOS parts are unlocked, local
+storage size limits are a strong limiting factor, so the
+initial version of IMPORT executes the package files
+directly from the archive.
+
+This has the drawback that rebooting the processor when
+there is no connection to the ground station, such as
+being behind Mun, will trigger an automatic HOLD on the
+mission until a connection is established.
+
+Later versions of IMPORT oriented toward missions
+operating without archive connections will cache needed
+packages in on-board storage.
+
+** Processing Power
+
+- IMPORT("...") lines at the top of the package.
+
+  Importing all packages as early as possible helps
+  defend against being unable to import a package later,
+  when the mission does not have a connection to the
+  archive.
+
+  Feel free to violate this rule if your mission plan
+  can guarantee an archive connection when doing a "late
+  load" of a package; this might be useful for a long
+  mission where not all of the code fits in vessel
+  storage.
+
+- No significant work done during package load. The
+  package may be loaded a number of times before it is
+  ever used, and a number of times after is is no longer
+  needed. Extra time spent doing work is simply wasted.
+  Instead, define a function that does initialization,
+  and call it when appropriate.
+
+- TRY to avoid "growing package syndrome."
+
+  Do not add big chunks of code to a package that do
+  things that most clients of the package do not want or
+  need. Instead, make a different package that provides
+  the additional features.
+
+* What is Literate Programming?
+
+Literate Programming is the idea that one can author
+software in such a way that documentation and code can
+coexist in a way that allows efficient extraction of the
+actual code and efficient extraction of documentation.
+
+I do not make "expert" use of the literate programming
+facilites available to me. My usage is much simpler,
+just allowing me to mix documentation and code together
+in one file (in a probably ultimately futile attempt to
+TRY to assure that documentation always matches code),
+while being able to extract the actual program.
+
+This matters for kOS programs: comments in the code take
+up precious space in the limited storage on the
+processor. This can be avoided by COMPILING the KS files
+into KSM files, but that introduces enough overhead that
+it is not a "win" for small files.
+
+Since my goal is a lot of very small files, each of
+which is going to need some significant commentary, I
+have chosen to use a small part of the literate
+programming facility in EMACS ORG mode to generate files
+containing only the Kerboscript code.
+
+It is, of course, likely that some of these "small"
+files will inflate over time to test the "small"
+description.
+
+All of the above talk of "small" files is keeping in
+mind the eventual need to minimize the code footprint
+on missions that must be able to reboot without links
+to the archive.
