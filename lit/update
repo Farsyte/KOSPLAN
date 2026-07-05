@@ -1,0 +1,16 @@
+#!/bin/bash -
+sscr="$0"
+self=$(basename "$sscr" .sh)
+sdir=$(cd "$(dirname "$sscr")"; env PWD= /bin/pwd)
+cd "$sdir"
+for org in *.org
+do
+   base=${org%.org}
+   [ -e "$org" ] || continue
+   ks="../Archive/${base}.ks"
+   if [ ! -e "$ks" ] || [ "$ks" -ot "$org" ]; then
+       python ../bin/tangle.py "$org"             | sed "s/^/$(ts): /"
+   fi
+done
+boot/update
+home/update
