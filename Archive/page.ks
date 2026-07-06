@@ -1,3 +1,4 @@
+import("agl").
 import("state").
 import("format").
 import("time").
@@ -95,7 +96,7 @@ local ew is choose "E" if longitude > 0 else "W".
 return
 format(abs(latitude),8,4)+"°"+ns+"  "+
 format(abs(longitude),8,4)+"°"+ew+"  "+
-format(altitude/1000,10,3)+" km".
+format(agl()/1000,10,3)+" km (AGL)".
 },                                             16, 5, -63, 0).
 page_add({return "GROUND".},                     0, 6, 15, 0).
 page_add({return "SPEED:".},                    16, 6, -8, 0).

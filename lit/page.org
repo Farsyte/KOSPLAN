@@ -11,13 +11,14 @@ the kOS console.
     > STATUS          Mission State String
     >                 BODY     PERIxAPO km    INCL°
     > T-##:##:##      PERIAPSIS/APOAPSIS/TRANSITION/PERIOD
-    >                 LAT 000.000° LON 000.000°
+    >                 LAT 000.000° LON 000.000°  0000.0 km
     >          GROUND SPEED 00000.0 m/s
     >        VERTICAL SPEED 00000.0 m/s
 
 * import required packages
 
 #+begin_src ks
+  import("agl").
   import("state").
   import("format").
   import("time").
@@ -248,7 +249,7 @@ page_init
     return
       format(abs(latitude),8,4)+"°"+ns+"  "+
       format(abs(longitude),8,4)+"°"+ew+"  "+
-      format(altitude/1000,10,3)+" km".
+      format(agl()/1000,10,3)+" km (AGL)".
   },                                             16, 5, -63, 0).
 #+end_src
 
