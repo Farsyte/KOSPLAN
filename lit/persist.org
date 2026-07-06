@@ -1,0 +1,181 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../Archive/persist.ks
+
+persist.ks - Non-Volatile Storage.
+
+COMMON INTERFACE:
+
+- persist_put(D,N,U) Set D:N to U. Returns U.
+- persist_get(D,N,U) Return D:N, or U if D has no N.
+
+EXTENSION INTERFACE:
+
+- persist_encode[T](F,U): write file F with type T encoding of U
+- persist_decode[T](I): decode data of type T from iterator I
+
+RESTRICTIONS:
+
+- values of D indicate which volume.
+  D=0 indicates the data is stored on the Archive
+  D=1 indicates the data is stored on the Vessel
+  Behavior is UNDEFINED for other values of D.
+
+- values of N are names for the persisted item.
+  These names must be valid kOS SUFFIX names,
+  which do not conflict with suffixes of the LEX class.
+  These names must be valid Windows filenames.
+  These names must be valid Linux filesnames.
+
+  Strongly suggested these names are a letter,
+  followed by zero or more letters and digits.
+
+  Name matching may or may not be case sensitive,
+  so do not use two distinct names that differ
+  only in case; and always use the same case
+  when getting data as when you put the data.
+
+* TODO: handling of D=0 with no connection
+
+  The unsurprising result would be for the
+  data to be written when we reconnect, even
+  if we reboot in the meanwhile, which means
+  that we have to write data to D=1 to allow
+  this to happen.
+
+* persist_encode[typename]: function to encode data of given typename.
+
+Function delegates in this lexicon take an file
+to write, and a value of the appropriate type to
+write to the file. Sufficient information has been
+written to the file already that the decoder will
+be expecting to see an encoded value of this type.
+
+This lexicon is global so that other files can
+introduce encoders for additional data types.
+
+#+begin_src ks
+  set persist_encode to lex().
+#+end_src
+
+** persist_encode:Scalar -- encode a scalar.
+
+#+begin_src ks
+  set persist_encode:Scalar to { parameter f,u. f:writeln(u:tostring). }.
+#+end_src
+
+** persist_encode:String -- encode a string (that does not include a newline)
+
+#+begin_src ks
+  set persist_encode:String to { parameter f,u. f:writeln(u). }.
+#+end_src
+
+* persist_decode[typename]: function to decode data of given typename.
+
+Functions in this lex take an ITERATOR that returns
+lines of text to be decoded, and return a value of the
+appropriate type.
+
+#+begin_src ks
+  set persist_decode to lex().
+#+end_src
+
+** persist_decode:Scalar -- decode a scalar.
+
+#+begin_src ks
+  set persist_decode:Scalar to { parameter it.
+    return choose it:value:tonumber(0) if it:next else 0. }.
+#+end_src
+
+** persist_decode:String -- decode a string.
+
+#+begin_src ks
+  set persist_decode:String to { parameter it.
+    return choose it:value if it:next else "". }.
+#+end_src
+
+* persist_root[D]: PATH to storage on each volume D.
+
+#+begin_src ks
+  set persist_root to list(home, path("1:")).
+#+end_src
+
+* persist_filename(D,N): return filename on D to store item called N.
+
+#+begin_src ks
+  set persist_filename to { parameter d, n. 
+    return persist_root[d]:combine("persist.d", n). }.
+#+end_src
+
+* persist_cache[N]: cache of named values
+
+#+begin_src ks
+  set persist_cache to lex().
+#+end_src
+
+* persist_wrfile(f,n,u): encode a value into a file
+
+#+begin_src ks
+  set persist_wrfile to { parameter f,n,u.
+    set persist_cache[n] to u. 
+    if not exists(f) create(f).
+    set f to open(f). f:clear.
+    f:writeln(u:typename).
+    persist_encode[u:typename](f, u).
+    return u. }.
+#+end_src
+
+* persist_has(d,n): return TRUE if D has a value called N.
+
+#+begin_src ks
+  set persist_has to { parameter d,n.
+    return persist_cache:haskey(n) or exists(persist_filename(d,n)). }.
+#+end_src
+
+* persist_forget(d,n): forget value stored on D of N.
+
+#+begin_src ks
+  set persist_forget to { parameter d,n.
+    if persist_cache:haskey(n) persist_cache:remove(n).
+    local f is persist_filename(d,n).
+    if exists(f) deletepath(f). }.
+#+end_src
+
+* persist_put(d,n,u): set stored value on D for N to U.
+
+#+begin_src ks
+  set persist_put to { parameter d,n,u.
+    if persist_cache:haskey(n) and persist_cache[n] = u return u.
+    return persist_wrfile(persist_filename(d,n),n,u). }.
+#+end_src
+
+* persist_get(d,n,u): get value stored on D for N (set it to U if it is not set).
+
+#+begin_src ks
+  set persist_get to { parameter d,n,u.
+#+end_src
+
+** If we know the value, return it.
+
+#+begin_src ks
+  if persist_cache:haskey(n) return persist_cache[n].
+#+end_src
+
+** If the file does not exist, use the default.
+
+#+begin_src ks
+  set f to persist_filename(d,n).
+  if not exists(f) return persist_wrfile(f,n,u).
+#+end_src
+
+** Read the file. If empty, use the default.
+
+#+begin_src ks
+  set it to open(f):readall():iterator.
+  if not it:next return persist_wrfile(f,n,u).
+#+end_src
+
+** Dispatch to the decoder based on the type from the file content.
+
+#+begin_src ks
+  return persist_decode[it:value](it). }.
+#+end_src
