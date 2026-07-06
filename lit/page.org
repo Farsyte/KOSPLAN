@@ -23,6 +23,15 @@ the kOS console.
   import("time").
 #+end_src
 
+* page_open: display the kOS console (if possible).
+
+#+begin_src ks
+  set page_open to {
+    if career():candoactions
+      core:part:getmodule("kOSProcessor"):
+        doevent("Open Terminal").}.
+#+end_src
+
 * Page Layout List
 
 The page layout is entirely controlled by a list
@@ -97,6 +106,7 @@ This call iterates through all page layout elements,
 
 #+begin_src ks
   set page_init to {
+    page_open().
     clearscreen.
     for i in range(terminal:height) print " ".
     for i in range(terminal:height) print " ".
@@ -242,7 +252,7 @@ page_init
   },                                             16, 5, -63, 0).
 #+end_src
 
-** Row 6: Groundspeed and Verticalspeed
+** Row 6 and 7: Groundspeed and Verticalspeed
 
 #+begin_src ks
   page_add({return "GROUND".},                     0, 6, 15, 0).

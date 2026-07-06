@@ -1,6 +1,10 @@
 import("state").
 import("format").
 import("time").
+set page_open to {
+if career():candoactions
+core:part:getmodule("kOSProcessor"):
+doevent("Open Terminal").}.
 set page_layout to list().
 local page_draw_elt is { parameter elt.
 local val is elt[0]().
@@ -26,6 +30,7 @@ if blank_row < terminal:height
 print " ":padright(terminal:width-1) at (0,blank_row).
 }.
 set page_init to {
+page_open().
 clearscreen.
 for i in range(terminal:height) print " ".
 for i in range(terminal:height) print " ".
