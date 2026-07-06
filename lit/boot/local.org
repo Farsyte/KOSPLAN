@@ -1,0 +1,160 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../../Archive/boot/local.ks
+
+local.ks -- bootstrap the KOSPLAN system for LOCAL missions
+
+This code is FROZEN when the vessel rolls out.
+
+While it is possible for mission code to update the boot
+code or even to select an alternate boot script, nothing
+in KOSPLAN proides any automatic updates to boot code.
+
+Responsibilities:
+- Wait until we can safely do stuff.
+- Provide fundamental global state
+  - home: where to find or store files for this ship
+  - imported: record of packages that have been loaded
+- Provide the package manager
+  - import(p): update and activate a package
+- Start the mission code
+  - imports the GO package
+  - starts the GO function
+
+* wait until simulation is stable.
+
+#+begin_src ks
+  wait until ship:unpacked.
+#+end_src
+
+* home: where per-vessel files are stored
+
+Pick a place on the archive volume where files specific
+to this ship name are stored. The import package will
+look for other packages in this directory first, then
+look in its parent, and so on until it has checked the
+root directory of the archive.
+
+#+begin_src ks
+  set home to path("0:/home"):combine(ship:name).
+#+end_src
+
+* find: locate a package on the archive.
+
+Search the archive, starting at HOME and checking parent
+directories, for a Kerboscript file for the package, and
+return the filename. If not found, returns the filename
+for the package file in the home directory, which
+slightly improves the error message.
+
+REQUIRES: a connection to the archive.
+
+#+begin_src ks
+  set find to { parameter p.
+    set d to home.
+    until false {
+      set n to d:combine(p).
+      if exists(n) return n.
+      if d:length < 1 return home:combine(p).
+    set d to d:parent.}}.
+#+end_src
+
+* imported: uniqueset of imported package names
+
+Keep track of packages that have been imported, or are
+in the process of being imported. The first part assures
+that we do not do a lot of extra work when a package is
+imported by many other packages; the second part gives
+us automatic handling of circular dependencies.
+
+Note that if you actually have circular dependencies,
+you do not want any package to actually use stuff from
+other packages in the circle until after all importing
+is complete.
+
+#+begin_src ks
+  set imported to uniqueset("import").
+#+end_src
+
+* import(p): Update and Activate package (once per boot).
+
+Define the API for package import: just a function
+called IMPORT that takes the package name.
+
+Note that package names are PARTIALLY CASE SENSITIVE.
+
+NEVER have two packages whose names differ only in the
+case of some letters. If you have "foo" and "Foo" and
+"FOO", you might not have a good flight.
+
+ALWAYS use the correct letter case when importing a
+package. If you have a package "foo" and import "FOO"
+you might not have a good flight.
+
+#+begin_src ks
+  set import to { parameter p.
+#+end_src
+
+** return immediately if package already imported.
+
+Once a given package has been imported, any subsequent
+imports of that same package will do absolutely nothing,
+preventing us from repeatedly searching for, copying,
+and loading a package.
+
+Adding the package to the list immediately extends the
+facility to also catch circular dependencies. Packages
+that have circular dependencies are cautioned to not
+actually use facilities from the other packages in the
+dependency ring while they are being loaded.
+
+#+begin_src ks
+  if imported:contains(p) return.
+  imported:add(p).
+#+end_src
+
+** if no connection to archive, wait until we have one.
+
+Checking for the presence of the connection is important
+for missions that may not always have a connection to
+the archive, whether due to being behind another body,
+or just by being way out in space beyond our network.
+
+For now, just stall inside import until the archive
+connection is reestablished.
+
+#+begin_src ks
+  if not homeconnection:isconnected {
+    print "ARCHIVE: no connection. waiting ...".
+    wait until homeconnection:isconnected.
+    set warp to 0.
+    print "ARCHIVE: no connection. waiting ... done".}
+#+end_src
+
+** run from archive
+
+Use FIND to locate the soruce file, then run it.
+
+ERROR HANDLING: It is an engineering error to import a
+package that does not exist, and as such, fail FAST and
+LOUD. The easy way to do that is simply to let the
+RUNONCEPATH function in kOS report the error.
+
+#+begin_src ks
+  runoncepath(find(p)).
+#+end_src
+
+** end of IMPORT function delegate initialization.
+
+#+begin_src ks
+  }.
+#+end_src
+
+* Pass control to the "go" function for this mission.
+
+Once the IMPORT facility is available, it can be used to
+import the appropriate GO package, and run the GO
+function that the package is expected to provide.
+
+#+begin_src ks
+  import("go"). go().
+#+end_src
