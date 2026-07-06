@@ -3,12 +3,12 @@ set format_type:String to {
 parameter val.
 parameter wid is 0.
 parameter dec is 0.
-set val to val:trim.
+if dec>0 set val to val + " ":padright(dec+1).
 if wid>0 {
-until val:length>=wid set val to "_"+val.
+set val to val:padleft(wid).
 set val to val:substring(val:length-wid,wid).}
 if wid<0 {
-until val:length>=-wid set val to val+"_".
+set val to val:padright(-wid).
 set val to val:substring(0,-wid).}
 return val.
 }.
@@ -21,7 +21,7 @@ set val to (val:tostring+".0"):split(".").
 if dec<1 return format(val[0], wid, dec).
 until val[1]:length>=dec set val[1] to val[1]+"0".
 set val[1] to val[1]:substring(0,dec).
-return format(val[0]+"."+val[1], wid, dec).
+return format(val[0]+"."+val[1], wid, 0).
 }.
 set format to {
 parameter val.
