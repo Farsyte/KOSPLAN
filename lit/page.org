@@ -1,0 +1,254 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../Archive/page.ks
+
+page.ks - Mission Data Page
+
+Manage a standardized display of a page of data on
+the kOS console.
+
+    > Year # Day ## ##:##:##
+    > T-##:##:##      Vessel Name
+    > STATUS          Mission State String
+    >                 BODY     PERIxAPO km    INCL°
+    > T-##:##:##      PERIAPSIS/APOAPSIS/TRANSITION/PERIOD
+    >                 LAT 000.000° LON 000.000°
+    >          GROUND SPEED 00000.0 m/s
+    >        VERTICAL SPEED 00000.0 m/s
+
+* import required packages
+
+#+begin_src ks
+  import("state").
+  import("format").
+  import("time").
+#+end_src
+
+* Page Layout List
+
+The page layout is entirely controlled by a list
+of data elements, which missions can extend.
+
+Each element in this list is itself a list,
+containing:
+- delegate returning value
+- screen column number and line number
+- width of field, negative indicates left-justify
+- digits of precision for floating point data
+
+#+begin_src ks
+  set page_layout to list().
+#+end_src
+
+* Update a Single Element from the Page Layout List.
+
+Fetch the value to be placed on the page, format it
+to the specific precision and width, then print it
+at the specified location on the kOS console.
+
+If the console is too narrow, truncate the output.
+
+#+begin_src ks
+  local page_draw_elt is { parameter elt.
+    local val is elt[0]().
+    local val is format(val, elt[3], elt[4]).
+    if elt[2] >= terminal:height return.
+    local mw is terminal:width-elt[1]-1.
+    if val:length > mw set val to val:substring(0, mw).
+    print val at (elt[1], elt[2]). }.
+#+end_src
+
+* Add Element to Display Page
+
+Add an entry in the page layout list to indicate that
+the value returned by the delegate, start at the
+specified location on the kOS console, formatted to a
+specific width and precision using the FORMAT package.
+
+After adding the record to the page layout list, an
+immediate update is performed.
+
+#+begin_src ks
+  set page_add to {
+    parameter val.
+    parameter col, row.
+    parameter wid, dec.
+    local elt is list(val, col, row, wid, dec).
+    page_layout:add(elt).
+    page_draw_elt(elt). }.
+#+end_src
+
+* Draw All Page Layout Elements
+
+This call iterates through all page layout elements,
+
+#+begin_src ks
+   set page_draw_all to {
+     local blank_row is 0.
+     for pl in page_layout {
+       if blank_row <= pl[1] set blank_row to pl[1] + 1.
+       page_draw_elt(pl).
+     }
+     if blank_row < terminal:height
+       print " ":padright(terminal:width-1) at (0,blank_row).
+  }.
+#+end_src
+
+* Page Initialization
+
+#+begin_src ks
+  set page_init to {
+    clearscreen.
+    for i in range(terminal:height) print " ".
+    for i in range(terminal:height) print " ".
+    for i in range(terminal:height-2)
+      print " ":padright(terminal:width-1) at (0,i).
+    page_draw_all().}.
+  page_init().
+#+end_src
+
+* Periodic Page Update
+
+#+begin_src ks
+  set page_period to 1/10.
+  set page_time to round(time:seconds/page_period)*page_period.
+  when page_time <= time:seconds then {
+    if abort return false.
+    set page_time to round(time:seconds/page_period+1)*page_period.
+    page_draw_all().
+    return true. }
+#+end_src
+
+* Page List Initialization
+
+Note that other files might append additional elements
+to the page list. The mission is respoinsible for calling
+page_init
+
+** Row 0: Universal Time
+
+#+begin_src ks
+  page_add({return time.},                      0, 0, -28, 0).
+#+end_src
+  
+** Row 1: Mission Time and Vessel Name
+
+#+begin_src ks
+  page_add(TEE,                                 0, 1, -15, 0).
+  page_add({return ship:name.},                16, 1, -63, 0).
+#+end_src
+  
+** Row 2: KSP Status and Mission State
+
+#+begin_src ks
+  page_add({return status.},                    0, 2, -15, 0).
+  page_add(mission_state,                      16, 2, -63, 0).
+#+end_src
+
+** Row 3: Orbit Body, Periapsis, Apoapsis, Inclination
+
+#+begin_src ks
+  page_add({return body:name.},                16, 3,  -7, 0).
+#+end_src
+
+#+begin_src ks
+  page_add({
+    local pv is round(periapsis/1000,1).
+    local ps is choose "****.*" if pv<0 or pv>9999.9 else format(pv,6,1).
+    local av is round(apoapsis/1000,1).
+    local as is choose "****.*" if av<0 or av>9999.9 else format(av,6,1).
+    return ps+" x "+as+" km".},                  24, 3, -19, 0).
+#+end_src
+
+#+begin_src ks
+  page_add({return format(orbit:inclination,5,1)+"°".
+    },                                           44, 3,  7,  0).
+#+end_src
+
+** Row 4: Time to Next Interesting Thing
+
+#+begin_src ks
+  page_add({
+#+end_src
+
+#+begin_src ks
+  if status="SPLASHED" or status="LANDED" or status="PRELAUNCH" return " ".
+#+end_src
+
+#+begin_src ks
+  local l4t is -1.
+  local l4s is "".
+#+end_src
+
+#+begin_src ks
+  if orbit:eccentricity<1 {
+    local eee is round(orbit:period).
+    if (l4t<0 or l4t>eee) {
+      local l4t is eee.
+      local l4s is "Period".}}
+#+end_src
+
+#+begin_src ks
+  if eta:periapsis>0 {
+    local eee is round(eta:periapsis).
+    if (l4t<0 or l4t>eee) {
+      set l4t to eee.
+      set l4s to "Periapsis".}}
+#+end_src
+
+#+begin_src ks
+  if apoapsis>0 {
+    set eee to round(eta:apoapsis).
+    if (l4t<0 or l4t>eee) {
+      set l4t to eee.
+      set l4s to "Apoapsis".}}
+#+end_src
+
+#+begin_src ks
+  if orbit:hasnextpatch {
+    set eee to round(eta:transition).
+    if (l4t<0 or l4t>eee) {
+      set l4t to eee.
+      set l4s to "Transition".}}
+#+end_src
+
+#+begin_src ks
+  if hasnode {
+    set l4t to round(nextnode:eta).
+    set l4s to "Maneuver".}
+#+end_src
+
+#+begin_src ks
+  set l4t to format(time(0)+l4t-time(0),14,0).
+#+end_src
+
+#+begin_src ks
+  return l4t+"  "+l4s.
+#+end_src
+
+#+begin_src ks
+  },                                              0, 4, -79, 0).
+#+end_src
+
+** Row 5: Geographic Coordinates
+
+#+begin_src ks
+  page_add({
+    local ns is choose "N" if latitude > 0 else "S".
+    local ew is choose "E" if longitude > 0 else "W".
+    return
+      format(abs(latitude),8,4)+"°"+ns+"  "+
+      format(abs(longitude),8,4)+"°"+ew+"  "+
+      format(altitude/1000,10,3)+" km".
+  },                                             16, 5, -63, 0).
+#+end_src
+
+** Row 6: Groundspeed and Verticalspeed
+
+#+begin_src ks
+  page_add({return "GROUND".},                     0, 6, 15, 0).
+  page_add({return "SPEED:".},                    16, 6, -8, 0).
+  page_add({return groundspeed.},                 24, 6,  6, 1).
+  page_add({return "VERTICAL".},                   0, 7, 15, 0).
+  page_add({return "SPEED:".},                    16, 7, -8, 0).
+  page_add({return verticalspeed.},               24, 7,  6, 1).
+#+end_src
