@@ -1,0 +1,99 @@
+g#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../Archive/time.ks
+
+time.ks - time related code
+
+Manage a standardized display of a time of data on
+the kOS console.
+
+* import required packages
+
+#+begin_src ks
+  import("math").
+  import("format").
+#+end_src
+
+* format_type:TimeStamp -- format timestamp for printing
+
+#+begin_src ks
+  set format_type:TimeStamp to {
+    parameter val.
+    parameter wid is 0.
+    parameter dec is 0.
+    set val to time(round(val:seconds)).
+    return format(
+      format(10000+val:year,4,0)+"y,"+
+      format(10000+val:day,3,0)+"d,"+
+      val:clock, wid, dec).
+  }.
+#+end_src
+
+* format_type:TimeSpan -- format timespan for printing
+
+#+begin_src ks
+  set format_type:TimeSpan to {
+    parameter val.
+    parameter wid is 0.
+    parameter dec is 0.
+    local result is "+".
+    set val to timespan(round(val:seconds)).
+    if val:seconds < 0 {
+      set result to "-".
+      set val to timespan(-val:seconds).
+    }
+    if val:year>0
+      set result to result+format(val:year+10000,3,0)+"y,".
+    if val:year>0 or val:day>0
+      set result to result+format(val:day+10000,3,0)+"d,".
+    set result to result+(time(0)+val:seconds):clock.
+    return format(result, wid, dec).
+  }.
+#+end_src
+
+* T0 -- universal time of mission launch
+
+During boot, T0 is recovered from onboard persisted
+data; during initial rollout, this is initialized to
+TIME(inf).
+
+#+begin_src ks
+  set t0 to time(persist_get(1, "t0", inf)).
+#+end_src
+
+* MET -- return timespan since T0, or timespan(-3600) if no T0 set.
+
+Before a launch time is selected, MET will be frozen at
+T-01:00:00 indicating that we are in the pre-launch
+HOLD. After a launch time has been selected, MET is the
+timespan from launch time to current time, which will be
+negative during the countdown.
+
+#+begin_src ks
+  local met_h is { return time(0) - time(3600). }.
+  local met_f is { return time - t0. }.
+  set met to choose met_f if t0:seconds < inf else met_h.
+#+end_src
+
+* TIME_ZERO_IN(dt) -- establish T0 value.
+
+Mission is expected to call this API when committing to
+launch DT seconds in the future. For example, one might
+call TIME_ZERO_IN(10) before doing a ten-second
+countdown. Missions should call TIME_ZERO_IN(0) at the
+instant they are marking as the start of the mission,
+usually at initial main engine ignition or when the
+launch clamps are relased.
+
+
+#+begin_src ks
+  set time_zero_in to { parameter dt is 0.
+    set t0 to time(persist_put(1, "t0", TIME:SECONDS+dt)).
+    set met to choose met_f if t0:seconds < inf else met_h.
+    return t0. }.
+#+end_src
+
+* TEE() -- printable MET in a user-friendly way.
+
+#+begin_src ks
+  set TEE to { return "T"+format(met()). }.
+#+end_src
