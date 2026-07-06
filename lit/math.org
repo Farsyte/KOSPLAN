@@ -21,3 +21,15 @@ by looking for negative APOAPSIS values.
   set eps to 1/inf.
   set tick to 1/50.
 #+end_src
+
+* limit(L,H,U): clamp a value within a range.
+
+This is used when a value U needs to be restricted
+to be within the L..H range. Returns L if U is less
+than L. Returns H if L is higher than H.
+
+Caller must assure that L <= H.
+
+#+begin_src ks
+  set limit to { parameter l,h,u. return max(l,min(h,u)). }.
+#+end_src
