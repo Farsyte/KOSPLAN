@@ -22,8 +22,8 @@ the kOS console.
     parameter dec is 0.
     set val to time(round(val:seconds)).
     return format(
-      format(10000+val:year,4,0)+"y,"+
-      format(10000+val:day,3,0)+"d,"+
+      "Year "+format(10000+val:year,4,0)+", "+
+      "Day "+format(10000+val:day,3,0)+", "+
       val:clock, wid, dec).
   }.
 #+end_src
