@@ -1,0 +1,165 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../Archive/stager.ks
+
+stager.ks - auto-stager
+
+* Configurations checked
+
+** Stuff that Just Works
+*** Linear Stack
+
+*** Launch Clamps
+
+*** Fairings
+
+Note that the base of the faring, when activated
+via staging, acts as a stack separator but fuel
+flows through it.
+
+Deploying the fairings without separating the stack
+must be done via an action group.
+
+Probably a good idea to put a decoupler or separator
+just above the faring base to block fuel flow.
+
+** Stuff that Just Fails
+
+*** Launch Escape -- counts as an active engine, do not use.
+
+** Fuel Forwarding Configruations work if they have engines
+
+To add support for configurations including stages that
+carry fuel but do not have engines, code must be added
+to find the fuel tanks, and stage only when the tanks
+are "sufficiently empty" ...
+
+*** ONION: stage away ring by ring
+
+*** ASPARAGUS: stage away pair by pair
+
+* FAIRING NOTES:
+
+Using STAGE to deploy fairings also performs
+a stack separation at the fairing base. Vessels
+must place the fairing in the staging list at
+the appropriate point, based on separation, not
+on where it is best to deploy the shell.
+
+* Import Required Packages
+
+#+begin_src ks
+  import("logger").
+  import("persist").
+  import("plan").
+#+end_src
+
+* Package Data
+
+** log_stager: logging function
+
+#+begin_src ks
+  local log_stager is logger_create("stager").
+#+end_src
+
+** sized_list: helper function to set up a list of N lists.
+
+#+begin_src ks
+  local sized_list is { parameter n. local res is list().
+  until res:length >= n res:add(list()). return res. }.
+#+end_src
+
+** stage_engines: list of engines for stages 0 through stage:number
+
+Specifically, stage_engines[N] is the list of engines that
+are DECOUPLED when we move to stage N.
+
+#+begin_src ks
+  local stage_engines is sized_list(stage:number+1).
+  for en in ship:engines
+    if en:decoupledin>=0
+      stage_engines[en:decoupledin]:add(en).
+  log_stager("engines:").
+  for enl in stage_engines
+    for en in enl
+      log_stager("dis "+en:decoupledin+": "+en:title).
+#+end_src
+
+* Set up the stager delegate
+
+The "" stager looks at a lists of
+engines and fuel tank parts that would
+be jettisoned at the current stage.
+
+A stage command is issued if all engines
+are flamed out and no useful amount of
+fuel remains in any of the tanks.
+
+#+begin_src ks
+  set stager to {
+#+end_src
+
+** Start the scheduled job
+
+#+begin_src ks
+  local t is time:seconds.
+  when t <= time:seconds then {
+#+end_src
+
+*** Stop the periodic job on ABORT or STAGE ZERO.
+
+#+begin_src ks
+  if abort or stage:number<1 return false.
+#+end_src
+
+*** Pick the next scheduled time.
+
+#+begin_src ks
+  set t to time:seconds+1/10.
+#+end_src
+
+*** Early return: too early, or before launch.
+
+#+begin_src ks
+  if not stage:ready or met():seconds<=0 return true.
+#+end_src
+
+*** All engines must be flamed out
+
+If any engine that would be discarded by staging
+is still running (not flamed out), do not stage.
+
+This message is logged ten times per second,
+but our log volume is managed by deduplication.
+
+#+begin_src ks
+  for en in stage_engines[stage:number-1] {
+    if not en:flameout {
+      log_stager("running: "+en:title).
+      return true.}}
+#+end_src
+
+*** Timewarp must not be active.
+
+If we get here, we really do want to stage.
+
+If we are in TIMEWARP when it comes time to stage,
+cancel timewarp, wait for it to settle, wait for the
+steering to settle, then wait for one more second for
+good measure. Staging just after coming out of timewarp
+when we may be rotating rapidly would risk damaging
+things that need to not be damaged.
+
+#+begin_src ks
+  if warp>0 set warp to 0.
+  if not kuniverse:timewarp:issettled {
+    wait until kuniverse:timewarp:issettled.
+    wait until vang(steering:vector,facing:vector)<5.
+    wait 1.}
+#+end_src
+
+*** Trigger staging, and keep the job running.
+
+#+begin_src ks
+  log_stager("staging from stage "+stage:number).
+  stage. return true. }}.
+#+end_src
