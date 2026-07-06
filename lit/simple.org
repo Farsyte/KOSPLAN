@@ -1,0 +1,34 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../Archive/simple.ks
+
+simple: a collection of simple mission phases.
+
+* Import Required Packages
+
+#+begin_src ks
+  import("agl").
+  import("plan").
+  import("state").
+#+end_src
+
+* simple_launch - add "launch to 50 meters" to mission plan.
+
+#+begin_src ks
+  set simple_launch to {
+    plan_once({
+      lock steering to facing.
+      lock throttle to 0. }).
+    plan_add({ if met():seconds<0 return tick.
+      lock steering to facing.
+      lock throttle to 1.
+      time_zero_in(0).
+      put_mission_state("Ignition").
+      return -1. }).
+    plan_add({
+      if agl()>50 return -1.
+      lock steering to facing.
+      lock throttle to 1.
+      if availablethrust>0 return tick.
+      if stage:ready stage.
+      return tick.}).}.
+#+end_src
