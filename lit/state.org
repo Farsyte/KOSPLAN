@@ -37,7 +37,7 @@ that persists new values into nonvolatile storage.
   local mission_state_callbacks is list().
   set on_mission_state to { parameter cb.
     mission_state_callbacks:add(cb).
-    cb(mission_state). }.
+    cb(mission_state_string). }.
 #+end_src
 
 * put_mission_state: update mission state string.
@@ -54,4 +54,13 @@ that persists new values into nonvolatile storage.
 #+begin_src ks
   set plan_mission_state to { parameter s.
     plan_once({ put_mission_state(s). }). }.
+#+end_src
+
+* Log changes in mission state.
+
+#+begin_src ks
+  import("logger").
+  local state_logger is logger_create("state").
+  on_mission_state({ parameter s.
+    state_logger(s).}).
 #+end_src
