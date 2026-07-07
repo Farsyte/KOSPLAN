@@ -1,0 +1,67 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../Archive/logger.ks
+
+logger.ks - standard logger
+
+CUSTOMARY INTERFACE:
+
+- local thing_log is logger_create("thing").
+- thing_log("message").
+
+* dependencies
+
+#+begin_src ks
+  import("time").
+  import("plan").
+#+end_src
+
+* queue of loggers that need flushing
+
+#+begin_src ks
+  local logger_list is list().
+#+end_src
+
+* flush logger queues when reconnecting.
+
+#+begin_src ks
+  on homeconnection:isconnected {
+    // print "homeconnection:isconnected = "+homeconnection:isconnected.
+    if homeconnection:isconnected
+      for logger in logger_list logger("").
+    return true.}
+#+end_src
+
+* logger_create(f): make a logger function
+
+Messages that are not blank and not the same as the
+previous are added to the log, which will be flushed to
+the log file when connected.
+
+If the optional second parameter is provided with
+value FALSE, then this code does NOT deduplicate
+the log messages.
+
+If this is called while we are at the BEGINNING of
+the mission plan, the log file will be cleared.
+
+#+begin_src ks
+  set logger_create to { parameter n. parameter dedup is true.
+    local log_path is home:combine(n+".log").
+    local log_messages is queue().
+    local log_prev is "".
+
+    if plan_index=0 and homeconnection:isconnected and exists(log_path)
+      open(log_path):clear().
+
+    local logger is { parameter message.
+      if message:length>0 and message<>log_prev {
+        log_messages:push(TEE()+" "+message).
+        if dedup set log_prev to message.
+      }
+      if homeconnection:isconnected
+        until log_messages:empty
+          log log_messages:pop to log_path.}.
+
+    logger_list:add(logger).
+    return logger.}.
+#+end_src

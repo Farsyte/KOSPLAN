@@ -39,7 +39,7 @@ for i in range(terminal:height-2)
 print " ":padright(terminal:width-1) at (0,i).
 page_draw_all().}.
 page_init().
-set page_period to 1/10.
+set page_period to 1/2.
 set page_time to round(time:seconds/page_period)*page_period.
 when page_time <= time:seconds then {
 if abort return false.
