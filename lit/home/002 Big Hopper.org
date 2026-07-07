@@ -50,7 +50,7 @@ finds nothing more specific for this mission.
 #+begin_src ks
   plan_hold_brakes("Release Brakes to Launch.").
   plan_once({ time_zero_in(2). }).
-  simple_launch().
+  plan_launch().
 #+end_src
 
 *** control pitch and heading until apoapsis is high enough

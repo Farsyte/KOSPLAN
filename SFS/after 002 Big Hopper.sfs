@@ -303,7 +303,7 @@ GAME
 	{
 		name = Funding
 		scene = 7, 8, 5, 6
-		funds = 281087.76704025269
+		funds = 281086.63585948944
 	}
 	SCENARIO
 	{
@@ -333,7 +333,7 @@ GAME
 			}
 			RecordsAltitude
 			{
-				completed = 2845.3399999977023
+				completed = 2851.1199999976971
 				record = 70000
 			}
 			RecordsDepth
@@ -343,17 +343,17 @@ GAME
 			}
 			RecordsSpeed
 			{
-				reached = 2782.2199999977597
-				record = 916.83319411869741
+				reached = 2787.9799999977545
+				record = 916.89692581436941
 			}
 			RecordsDistance
 			{
-				reached = 3070.9599999974971
-				record = 20154.700097196557
+				reached = 3111.6799999974601
+				record = 20490.575898781291
 			}
 			ReachedSpace
 			{
-				completedManned = 2845.3799999977023
+				completedManned = 2851.139999997697
 				vessel
 				{
 					name = 002 Big Hopper
@@ -399,7 +399,7 @@ GAME
 				}
 				Spacewalk
 				{
-					completed = 2852.6199999976957
+					completed = 2858.1399999976907
 					crew
 					{
 						crews = Valentina Kerman
@@ -1374,7 +1374,7 @@ GAME
 	{
 		name = ContractSystem
 		scene = 7, 8, 5, 6
-		update = 3120.1399999974524
+		update = 3133.0799999974406
 		version = 1.12.5
 		WEIGHTS
 		{
@@ -1387,11 +1387,11 @@ GAME
 			OrbitalConstructionContract = 30
 			RecoverAsset = 30
 			PlantFlag = 30
-			PartTest = 30
+			PartTest = 10
 			GrandTour = 30
 			CollectScience = 30
 			TourismContract = 30
-			SurveyContract = 30
+			SurveyContract = 10
 			StationContract = 30
 			SatelliteContract = 30
 			ISRUContract = 30
@@ -1414,11 +1414,550 @@ GAME
 			Moho = 30
 			Minmus = 30
 			Mun = 30
-			Kerbin = 30
+			Kerbin = 10
 			Sun = 30
 		}
 		CONTRACTS
 		{
+			CONTRACT
+			{
+				guid = 0aaf1a03-9279-4248-be50-b5d48e350e15
+				type = SurveyContract
+				prestige = 0
+				seed = 32485120
+				state = Offered
+				viewed = Seen
+				agent = Probodobodyne Inc
+				agentName = Probodobodyne Inc
+				deadlineType = Floating
+				expiryType = Floating
+				values = 43200,46008000,30000,53000,30000,0,9.72,9.72,45865.7399999979,0,0,0
+				targetBody = 1
+				centerLatitude = -81.912185602836971
+				centerLongitude = 0.55200873527303784
+				dataName = temperature
+				anomalyName = fluctuations
+				reportName = measurements
+				locationName = Kerbin^N
+				focusedSurvey = False
+				targetBand = HIGH
+				contextual = False
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 8800,0,3,3,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 19400
+					band = 3
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 365109207
+					wpIndex = 0
+					wpTexture = thermometer
+					wpLatitude = -81.541674469537298
+					wpLongitude = 59.034872665991287
+					wpLandlocked = False
+					wpNavigationId = 946574fa-55df-4f61-bef4-b662a0d7b29c
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 8800,0,3,3,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 18200
+					band = 3
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 365109207
+					wpIndex = 1
+					wpTexture = thermometer
+					wpLatitude = -81.399085888703382
+					wpLongitude = 12.402322192341686
+					wpLandlocked = False
+					wpNavigationId = bf7b4c80-a4e1-4978-a320-3f184c93cec2
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 8800,0,3,3,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 19600
+					band = 3
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 365109207
+					wpIndex = 2
+					wpTexture = thermometer
+					wpLatitude = -74.880006082069656
+					wpLongitude = 32.903287406120299
+					wpLandlocked = False
+					wpNavigationId = 8ef2fe77-eb66-4cde-b6f0-dfaf91995c21
+				}
+			}
+			CONTRACT
+			{
+				guid = c8034996-5368-4c84-9e8c-011b0de03eb0
+				type = PartTest
+				prestige = 0
+				seed = 66549262
+				state = Offered
+				viewed = Seen
+				agent = Rockomax Conglomerate
+				agentName = Rockomax Conglomerate
+				deadlineType = Floating
+				expiryType = Floating
+				values = 19315.8960745368,8228571.72775267,1871.8268485569,4913.54525432272,1946.69985752106,1,1.024133,1,21981.6360745347,0,0,0
+				part = solidBooster1-1
+				haul = False
+				dest = 1
+				sit = PRELAUNCH
+				exp = True
+				PARAM
+				{
+					name = PartTest
+					state = Incomplete
+					values = 0,0,0,0,0
+					part = solidBooster1-1
+					body = Kerbin
+					situation = PRELAUNCH
+					uniqueID = 0.8206151820815244
+					haul = False
+					repeatability = BODYANDSITUATION
+					notes = To perform the test, activate the part through the staging sequence when all test conditions are met.
+					PARAM
+					{
+						name = ReachDestination
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						dest = 1
+						title = 
+					}
+					PARAM
+					{
+						name = ReachSituation
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						sit = PRELAUNCH
+						title = 
+					}
+				}
+			}
+			CONTRACT
+			{
+				guid = 4109d2e6-56ad-4b16-bb09-2fdefd6e3a16
+				type = PartTest
+				prestige = 0
+				seed = 287518374
+				state = Offered
+				viewed = Seen
+				agent = O.M.B. Demolition Enterprises
+				agentName = O.M.B. Demolition Enterprises
+				deadlineType = Floating
+				expiryType = Floating
+				values = 43200,9201600,9000,23624.9989271164,9449.99957084656,3,5.714286,4,45865.7399999979,0,0,0
+				part = HeatShield0
+				haul = False
+				dest = 1
+				sit = FLYING
+				exp = False
+				PARAM
+				{
+					name = PartTest
+					state = Incomplete
+					values = 0,0,0,0,0
+					part = HeatShield0
+					body = Kerbin
+					situation = FLYING
+					uniqueID = 0.70027643800726036
+					haul = False
+					repeatability = BODYANDSITUATION
+					notes = To perform the test, use the [Run Test] option in the part's context menu when all test conditions are met.
+					PARAM
+					{
+						name = ReachDestination
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						dest = 1
+						title = 
+					}
+					PARAM
+					{
+						name = ReachSituation
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						sit = FLYING
+						title = 
+					}
+					PARAM
+					{
+						name = ReachAltitudeEnvelope
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						minAlt = 62000
+						maxAlt = 68000
+					}
+					PARAM
+					{
+						name = ReachSpeedEnvelope
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						minSpd = 1170
+						maxSpd = 1450
+					}
+				}
+			}
+			CONTRACT
+			{
+				guid = aac7e102-d2b4-4150-89b2-00e8e4e7663c
+				type = PartTest
+				prestige = 0
+				seed = 17089373
+				state = Offered
+				viewed = Seen
+				agent = Periapsis Rocket Supplies Co
+				agentName = Periapsis Rocket Supplies Co
+				deadlineType = Floating
+				expiryType = Floating
+				values = 21600,9201600,1800,4500,1800,1,1,1,24265.7399999979,0,0,0
+				part = solidBooster.v2
+				haul = False
+				dest = 1
+				sit = PRELAUNCH
+				exp = False
+				PARAM
+				{
+					name = PartTest
+					state = Incomplete
+					values = 0,0,0,0,0
+					part = solidBooster.v2
+					body = Kerbin
+					situation = PRELAUNCH
+					uniqueID = 0.64748964628553507
+					haul = False
+					repeatability = BODYANDSITUATION
+					notes = To perform the test, activate the part through the staging sequence when all test conditions are met.
+					PARAM
+					{
+						name = ReachDestination
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						dest = 1
+						title = 
+					}
+					PARAM
+					{
+						name = ReachSituation
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						sit = PRELAUNCH
+						title = 
+					}
+				}
+			}
+			CONTRACT
+			{
+				guid = d57b2d04-83a8-4fb3-a26b-9573b1a3de3f
+				type = PartTest
+				prestige = 0
+				seed = 17089366
+				state = Offered
+				viewed = Seen
+				agent = Periapsis Rocket Supplies Co
+				agentName = Periapsis Rocket Supplies Co
+				deadlineType = Floating
+				expiryType = Floating
+				values = 21600,9201600,9000,22500,9000,3,6,4,24265.7399999979,0,0,0
+				part = solidBooster.sm.v2
+				haul = False
+				dest = 1
+				sit = FLYING
+				exp = False
+				PARAM
+				{
+					name = PartTest
+					state = Incomplete
+					values = 0,0,0,0,0
+					part = solidBooster.sm.v2
+					body = Kerbin
+					situation = FLYING
+					uniqueID = 0.023002726502252165
+					haul = False
+					repeatability = BODYANDSITUATION
+					notes = To perform the test, activate the part through the staging sequence when all test conditions are met.
+					PARAM
+					{
+						name = ReachDestination
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						dest = 1
+						title = 
+					}
+					PARAM
+					{
+						name = ReachSituation
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						sit = FLYING
+						title = 
+					}
+					PARAM
+					{
+						name = ReachAltitudeEnvelope
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						minAlt = 39000
+						maxAlt = 46000
+					}
+					PARAM
+					{
+						name = ReachSpeedEnvelope
+						state = Incomplete
+						disableOnStateChange = False
+						values = 0,0,0,0,0
+						minSpd = 130
+						maxSpd = 270
+					}
+				}
+			}
+			CONTRACT
+			{
+				guid = 70ce92ea-29b0-4cb4-b4d9-02f427ab57f1
+				type = SurveyContract
+				prestige = 1
+				seed = 245022446
+				state = Offered
+				viewed = Seen
+				agent = Integrated Integrals
+				agentName = Integrated Integrals
+				deadlineType = Floating
+				expiryType = Floating
+				values = 63529.4118404388,45105882.4067116,36778.8466937267,71473.5602906232,41250.0008940697,0,10.4,11,66195.1518404367,0,0,0
+				targetBody = 1
+				centerLatitude = -17.412084234906427
+				centerLongitude = 0.86627438797907697
+				dataName = observational
+				anomalyName = inconsistencies
+				reportName = reports
+				locationName = Kerbin near Sector MM45
+				focusedSurvey = False
+				targetBand = GROUND
+				contextual = False
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 10000,0,4,4,0
+					targetBody = 1
+					actionDescription = Take a surface sample
+					experiment = surfaceSample
+					flightThreshold = 17800
+					band = 1
+					clusterState = FULL
+					verified = True
+					contextual = False
+					wpSeed = -454591310
+					wpIndex = 0
+					wpTexture = sample
+					wpLatitude = -17.391077194363366
+					wpLongitude = 0.81038282744688583
+					wpLandlocked = True
+					wpNavigationId = e5c840db-fd56-4cb0-9755-fa7e01d2a461
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 10000,0,4,4,0
+					targetBody = 1
+					actionDescription = Take a surface sample
+					experiment = surfaceSample
+					flightThreshold = 18500
+					band = 1
+					clusterState = FULL
+					verified = True
+					contextual = False
+					wpSeed = -454591310
+					wpIndex = 1
+					wpTexture = sample
+					wpLatitude = -17.347745643471786
+					wpLongitude = 1.0050469232080983
+					wpLandlocked = True
+					wpNavigationId = f38f2ae3-c33e-4fcf-abd9-096a4ca0ce40
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 9000,0,4,4,0
+					targetBody = 1
+					actionDescription = Take an EVA report
+					experiment = evaReport
+					flightThreshold = 17000
+					band = 1
+					clusterState = FULL
+					verified = True
+					contextual = False
+					wpSeed = -454591310
+					wpIndex = 2
+					wpTexture = eva
+					wpLatitude = -17.577182487499826
+					wpLongitude = 0.68071227783171906
+					wpLandlocked = True
+					wpNavigationId = 9a6a5a27-915e-418b-a449-5b09de20ba0a
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 9000,0,4,4,0
+					targetBody = 1
+					actionDescription = Take an EVA report
+					experiment = evaReport
+					flightThreshold = 18700
+					band = 1
+					clusterState = FULL
+					verified = True
+					contextual = False
+					wpSeed = -454591310
+					wpIndex = 3
+					wpTexture = eva
+					wpLatitude = -17.249595900827295
+					wpLongitude = 0.90329080405277373
+					wpLandlocked = True
+					wpNavigationId = 13f0d4e3-afc6-4963-a3b3-f1d773d306d9
+				}
+			}
+			CONTRACT
+			{
+				guid = c0063cf0-ad9c-4f94-ab9e-7f5c2ceec8c1
+				type = SurveyContract
+				prestige = 1
+				seed = 245022405
+				state = Offered
+				viewed = Seen
+				agent = Rokea Inc
+				agentName = Rokea Inc
+				deadlineType = Floating
+				expiryType = Floating
+				values = 17857.1423888207,38035713.288188,42930.0042164327,83427.3100021724,43725.0035047532,0,10.56604,11,20522.8823888185,0,0,0
+				targetBody = 1
+				centerLatitude = 45.478517109824104
+				centerLongitude = 0.2846752480998056
+				dataName = temperature
+				anomalyName = fluctuations
+				reportName = measurements
+				locationName = Kerbin^N
+				focusedSurvey = False
+				targetBand = HIGHMIX
+				contextual = False
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 11000,0,4,4,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 19400
+					band = 3
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 1281969053
+					wpIndex = 0
+					wpTexture = thermometer
+					wpLatitude = 46.36553911722212
+					wpLongitude = 24.437937813975903
+					wpLandlocked = False
+					wpNavigationId = bb3e8a64-0bc1-423e-963c-09bbdcea4295
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 11000,0,4,4,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 17100
+					band = 3
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 1281969053
+					wpIndex = 1
+					wpTexture = thermometer
+					wpLatitude = 53.955962423738931
+					wpLongitude = -11.197203372653
+					wpLandlocked = False
+					wpNavigationId = 938afc3a-3a84-493b-9432-9903fde331ef
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 11000,0,4,4,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 17600
+					band = 2
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 1281969053
+					wpIndex = 2
+					wpTexture = thermometer
+					wpLatitude = 42.93433917314308
+					wpLongitude = -1.540209996266938
+					wpLandlocked = False
+					wpNavigationId = 5c2e3f6e-6fd4-4e79-a025-8bfd6a097d72
+				}
+				PARAM
+				{
+					name = SurveyWaypointParameter
+					state = Incomplete
+					values = 11000,0,4,4,0
+					targetBody = 1
+					actionDescription = Measure the temperature
+					experiment = temperatureScan
+					flightThreshold = 19400
+					band = 2
+					clusterState = MIXED
+					verified = True
+					contextual = False
+					wpSeed = 1281969053
+					wpIndex = 3
+					wpTexture = thermometer
+					wpLatitude = 45.944664028359504
+					wpLongitude = 11.630449351994937
+					wpLandlocked = False
+					wpNavigationId = c469bf36-bd87-433d-8652-08aa66b09ef3
+				}
+			}
 			CONTRACT
 			{
 				guid = f0bfe019-e3de-41fe-8309-d197ce24f223
@@ -1446,330 +1985,19 @@ GAME
 			}
 			CONTRACT
 			{
-				guid = ac905de3-dfef-4e37-a4de-8f961e45ab1f
-				type = SurveyContract
-				prestige = 0
-				seed = 2123262917
-				state = Offered
-				viewed = Unseen
-				agent = FLOOYD Dynamics Research Labs
-				agentName = FLOOYD Dynamics Research Labs
-				deadlineType = Floating
-				expiryType = Floating
-				values = 129600,46008000,30000,55649.9974727631,31499.9985694885,0,8.571429,9,132000.579999998,0,0,0
-				targetBody = 1
-				centerLatitude = -20.083937210787727
-				centerLongitude = 0.89898890065913561
-				dataName = observational
-				anomalyName = inconsistencies
-				reportName = reports
-				locationName = Kerbin^N
-				focusedSurvey = False
-				targetBand = LOW
-				contextual = False
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 19100
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1123110129
-					wpIndex = 0
-					wpTexture = report
-					wpLatitude = -22.181288540141463
-					wpLongitude = 3.5048085258398838
-					wpLandlocked = False
-					wpNavigationId = defd1e03-fbe0-464a-bd64-b52d4e415003
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 19600
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1123110129
-					wpIndex = 1
-					wpTexture = report
-					wpLatitude = -18.953141223236937
-					wpLongitude = 5.4677518696050562
-					wpLandlocked = False
-					wpNavigationId = bcca1782-1706-415f-bea0-475fd789e0ab
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 18200
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1123110129
-					wpIndex = 2
-					wpTexture = report
-					wpLatitude = -19.224734322934957
-					wpLongitude = 1.2456107446691869
-					wpLandlocked = False
-					wpNavigationId = c276ded3-72fc-4ae0-a1bc-c9631f9ed51e
-				}
-			}
-			CONTRACT
-			{
-				guid = cb63ede8-5430-447b-9bb5-e141e5ee0e0a
+				guid = 4320c26f-c706-4734-9610-33e17295d9a8
 				type = PartTest
 				prestige = 0
-				seed = 2123262929
+				seed = 519542222
 				state = Offered
 				viewed = Unseen
-				agent = Periapsis Rocket Supplies Co
-				agentName = Periapsis Rocket Supplies Co
+				agent = Jebediah Kerman's Junkyard and Spacecraft Parts Co
+				agentName = Jebediah Kerman's Junkyard and Spacecraft Parts Co
 				deadlineType = Floating
 				expiryType = Floating
-				values = 43200,9201600,1800,4500,1800,1,1,1,45600.5799999981,0,0,0
-				part = solidBooster.sm.v2
-				haul = False
-				dest = 1
-				sit = PRELAUNCH
-				exp = False
-				PARAM
-				{
-					name = PartTest
-					state = Incomplete
-					values = 0,0,0,0,0
-					part = solidBooster.sm.v2
-					body = Kerbin
-					situation = PRELAUNCH
-					uniqueID = 0.29431530660684951
-					haul = False
-					repeatability = ONCEPERPART
-					notes = To perform the test, activate the part through the staging sequence when all test conditions are met.
-					PARAM
-					{
-						name = ReachDestination
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						dest = 1
-						title = 
-					}
-					PARAM
-					{
-						name = ReachSituation
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						sit = PRELAUNCH
-						title = 
-					}
-				}
-			}
-			CONTRACT
-			{
-				guid = 513a7a05-b40c-4aef-9ea9-64fbe65e4c5c
-				type = SurveyContract
-				prestige = 0
-				seed = 2123262930
-				state = Offered
-				viewed = Unseen
-				agent = Vac-Co Advanced Suction Systems
-				agentName = Vac-Co Advanced Suction Systems
-				deadlineType = Floating
-				expiryType = Floating
-				values = 128316.832065582,45552475.3832817,31208.9988384247,57892.6902161933,32444.997625351,0,8.321776,9,130717.41206558,0,0,0
-				targetBody = 1
-				centerLatitude = 28.46858629884327
-				centerLongitude = 0.56433460748024999
-				dataName = observational
-				anomalyName = inconsistencies
-				reportName = reports
-				locationName = Kerbin^N
-				focusedSurvey = False
-				targetBand = LOW
-				contextual = False
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 18500
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = 1200420408
-					wpIndex = 0
-					wpTexture = report
-					wpLatitude = 28.580780485410951
-					wpLongitude = 2.4133635113823524
-					wpLandlocked = False
-					wpNavigationId = 580d0b45-dbd2-4959-b2d0-128a16d5679c
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 17300
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = 1200420408
-					wpIndex = 1
-					wpTexture = report
-					wpLatitude = 28.624688711123266
-					wpLongitude = -1.9790931848901758
-					wpLandlocked = False
-					wpNavigationId = 58778fc3-4e8d-4b14-b383-c2dc44897b51
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 18900
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = 1200420408
-					wpIndex = 2
-					wpTexture = report
-					wpLatitude = 27.762434545840236
-					wpLongitude = 3.6959490272011135
-					wpLandlocked = False
-					wpNavigationId = a68adf5a-8cdf-4705-a609-c909f7a7551c
-				}
-			}
-			CONTRACT
-			{
-				guid = d0553dec-8b54-4196-9d58-8b74157c8744
-				type = SurveyContract
-				prestige = 0
-				seed = 2123262932
-				state = Offered
-				viewed = Unseen
-				agent = Dinkelstein Kerman's Construction Emporium
-				agentName = Dinkelstein Kerman's Construction Emporium
-				deadlineType = Floating
-				expiryType = Floating
-				values = 64800,46008000,30899.9991416931,57319.4958047868,32444.997625351,0,8.118807,8.780488,67200.5799999981,0,0,0
-				targetBody = 1
-				centerLatitude = -0.78548313883676846
-				centerLongitude = -69.128567057032171
-				dataName = observational
-				anomalyName = inconsistencies
-				reportName = reports
-				locationName = Kerbin^N
-				focusedSurvey = False
-				targetBand = LOW
-				contextual = False
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 17800
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1481153826
-					wpIndex = 0
-					wpTexture = report
-					wpLatitude = -1.57245166041394
-					wpLongitude = -69.455455662153895
-					wpLandlocked = False
-					wpNavigationId = e15fbfcb-da65-4c12-8396-e44d0ab7d711
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 17100
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1481153826
-					wpIndex = 1
-					wpTexture = report
-					wpLatitude = -3.2836673762913442
-					wpLongitude = -70.156749646114747
-					wpLandlocked = False
-					wpNavigationId = b7ce6193-3ccc-4562-9c51-fac441fb6ba0
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 17100
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1481153826
-					wpIndex = 2
-					wpTexture = report
-					wpLatitude = -3.1966427712908581
-					wpLongitude = -69.322647160530835
-					wpLandlocked = False
-					wpNavigationId = 926560ec-6359-4404-8360-fe678d364f67
-				}
-			}
-			CONTRACT
-			{
-				guid = 4a86a00b-47a7-4cfa-bdd2-2131fc46e53e
-				type = PartTest
-				prestige = 1
-				seed = 2123262935
-				state = Offered
-				viewed = Unseen
-				agent = FreeFall Parachutes
-				agentName = FreeFall Parachutes
-				deadlineType = Floating
-				expiryType = Floating
-				values = 23760.0005149841,10121760.2193832,11925.0006973743,29812.5017434359,11925.0006973743,4,6.125949,4.058442,26160.5805149822,0,0,0
-				part = parachuteSingle
-				haul = False
+				values = 40754.7137260437,8680754.02364731,6249.99989569187,16406.2489811331,7087.49967813492,2,4.275631,2.941176,43422.1937260416,0,0,0
+				part = liquidEngine2.v2
+				haul = True
 				dest = 1
 				sit = FLYING
 				exp = False
@@ -1778,80 +2006,12 @@ GAME
 					name = PartTest
 					state = Incomplete
 					values = 0,0,0,0,0
-					part = parachuteSingle
+					part = liquidEngine2.v2
 					body = Kerbin
 					situation = FLYING
-					uniqueID = 0.51968294266596604
-					haul = False
-					repeatability = ONCEPERPART
-					notes = To perform the test, activate the part through the staging sequence when all test conditions are met.
-					PARAM
-					{
-						name = ReachDestination
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						dest = 1
-						title = 
-					}
-					PARAM
-					{
-						name = ReachSituation
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						sit = FLYING
-						title = 
-					}
-					PARAM
-					{
-						name = ReachAltitudeEnvelope
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						minAlt = 10000
-						maxAlt = 13000
-					}
-					PARAM
-					{
-						name = ReachSpeedEnvelope
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						minSpd = 120
-						maxSpd = 190
-					}
-				}
-			}
-			CONTRACT
-			{
-				guid = 779a2264-be3e-4e77-b55c-0bd6a160c8f2
-				type = PartTest
-				prestige = 1
-				seed = 2123262953
-				state = Offered
-				viewed = Unseen
-				agent = O.M.B. Demolition Enterprises
-				agentName = O.M.B. Demolition Enterprises
-				deadlineType = Floating
-				expiryType = Floating
-				values = 43200,9201600,18562,51046.6011064053,20418.2004425526,6,10.90909,9,45600.5799999981,0,0,0
-				part = Decoupler.1
-				haul = True
-				dest = 1
-				sit = ESCAPING
-				exp = True
-				PARAM
-				{
-					name = PartTest
-					state = Incomplete
-					values = 0,0,0,0,0
-					part = Decoupler.1
-					body = Kerbin
-					situation = ESCAPING
-					uniqueID = 0.64277632098774296
+					uniqueID = 0.88369524007835265
 					haul = True
-					repeatability = ONCEPERPART
+					repeatability = BODYANDSITUATION
 				}
 				PARAM
 				{
@@ -1868,357 +2028,43 @@ GAME
 					state = Incomplete
 					disableOnStateChange = False
 					values = 0,0,0,0,0
-					sit = ESCAPING
+					sit = FLYING
 					title = 
 				}
-			}
-			CONTRACT
-			{
-				guid = 368d2052-31cd-4cfa-8208-bd177dac6836
-				type = SurveyContract
-				prestige = 0
-				seed = 2123725601
-				state = Offered
-				viewed = Unseen
-				agent = FLOOYD Dynamics Research Labs
-				agentName = FLOOYD Dynamics Research Labs
-				deadlineType = Floating
-				expiryType = Floating
-				values = 86400,46008000,30000,55649.9974727631,31499.9985694885,0,8.571429,9,88800.6199999981,0,0,0
-				targetBody = 1
-				centerLatitude = 1.0701994454030193
-				centerLongitude = 0.3199453821032987
-				dataName = observational
-				anomalyName = inconsistencies
-				reportName = reports
-				locationName = Kerbin^N
-				focusedSurvey = False
-				targetBand = HIGH
-				contextual = False
 				PARAM
 				{
-					name = SurveyWaypointParameter
+					name = ReachAltitudeEnvelope
 					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 19400
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1358830622
-					wpIndex = 0
-					wpTexture = report
-					wpLatitude = 9.0087750758176988
-					wpLongitude = 1.9794991057245743
-					wpLandlocked = False
-					wpNavigationId = 5384bc12-d249-40ce-9ed4-b88487dea841
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 18700
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1358830622
-					wpIndex = 1
-					wpTexture = report
-					wpLatitude = 0.84280054790419401
-					wpLongitude = 5.0592938117288515
-					wpLandlocked = False
-					wpNavigationId = e830aaae-c000-43e6-9f49-151ddf96581b
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 16800
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1358830622
-					wpIndex = 2
-					wpTexture = report
-					wpLatitude = -5.8439909784424158
-					wpLongitude = -0.70208881053772276
-					wpLandlocked = False
-					wpNavigationId = 63075358-2a7b-43dd-a557-b7c757c48b6e
-				}
-			}
-			CONTRACT
-			{
-				guid = 6ce5c6bf-4b0d-4ddc-bb27-de8c9a43aaeb
-				type = PartTest
-				prestige = 0
-				seed = 1436004641
-				state = Offered
-				viewed = Unseen
-				agent = Jebediah Kerman's Junkyard and Spacecraft Parts Co
-				agentName = Jebediah Kerman's Junkyard and Spacecraft Parts Co
-				deadlineType = Floating
-				expiryType = Floating
-				values = 20377.3568630219,8680754.02364731,1666.66663885117,4374.99972830216,1889.99991416931,1,1.068908,0.9803922,23023.4168630197,0,0,0
-				part = liquidEngine2.v2
-				haul = False
-				dest = 1
-				sit = LANDED
-				exp = True
-				PARAM
-				{
-					name = PartTest
-					state = Incomplete
+					disableOnStateChange = False
 					values = 0,0,0,0,0
-					part = liquidEngine2.v2
-					body = Kerbin
-					situation = LANDED
-					uniqueID = 0.090185181279753016
-					haul = False
-					repeatability = ONCEPERPART
-					notes = To perform the test, activate the part through the staging sequence when all test conditions are met.
-					PARAM
-					{
-						name = ReachDestination
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						dest = 1
-						title = 
-					}
-					PARAM
-					{
-						name = ReachSituation
-						state = Incomplete
-						disableOnStateChange = False
-						values = 0,0,0,0,0
-						sit = LANDED
-						title = 
-					}
+					minAlt = 19000
+					maxAlt = 26000
+				}
+				PARAM
+				{
+					name = ReachSpeedEnvelope
+					state = Incomplete
+					disableOnStateChange = False
+					values = 0,0,0,0,0
+					minSpd = 290
+					maxSpd = 480
 				}
 			}
 			CONTRACT
 			{
-				guid = b1185886-e5b3-4ccc-8ef6-28f888966a9e
-				type = SurveyContract
-				prestige = 1
-				seed = 2028207458
-				state = Offered
-				viewed = Unseen
-				agent = Vac-Co Advanced Suction Systems
-				agentName = Vac-Co Advanced Suction Systems
-				deadlineType = Floating
-				expiryType = Floating
-				values = 105882.353067398,45105882.4067116,40545.0016129016,78792.454842186,43725.0035047532,0,9.433962,11,108727.733067396,0,0,0
-				targetBody = 1
-				centerLatitude = -59.464653417514775
-				centerLongitude = 0.083960134109463666
-				dataName = observational
-				anomalyName = inconsistencies
-				reportName = reports
-				locationName = Kerbin^N
-				focusedSurvey = False
-				targetBand = HIGH
-				contextual = False
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 11000,0,4,4,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 17300
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -2005633015
-					wpIndex = 0
-					wpTexture = report
-					wpLatitude = -63.865219729240117
-					wpLongitude = -15.009449991098702
-					wpLandlocked = False
-					wpNavigationId = ffbc8e8f-57d8-40cb-be6a-df05d1ec494a
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 11000,0,4,4,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 18500
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -2005633015
-					wpIndex = 1
-					wpTexture = report
-					wpLatitude = -64.964555513831428
-					wpLongitude = 8.9049293060262453
-					wpLandlocked = False
-					wpNavigationId = 3e67747e-2215-41fc-ac04-77a985a9517f
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 11000,0,4,4,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 19400
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -2005633015
-					wpIndex = 2
-					wpTexture = report
-					wpLatitude = -46.826520699162636
-					wpLongitude = 16.43030570479252
-					wpLandlocked = False
-					wpNavigationId = ca899f91-ef0b-48dd-8f69-24aeae7ea5c5
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 11000,0,4,4,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 16600
-					band = 3
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -2005633015
-					wpIndex = 3
-					wpTexture = report
-					wpLatitude = -52.157774024850717
-					wpLongitude = -26.400662732472171
-					wpLandlocked = False
-					wpNavigationId = 9fd8d5a8-2b4a-47b9-9a16-27f6f30b4e42
-				}
-			}
-			CONTRACT
-			{
-				guid = f9159c08-695f-4f8b-81ce-f3d926034bb2
-				type = SurveyContract
-				prestige = 0
-				seed = 2028486529
-				state = Offered
-				viewed = Unseen
-				agent = Rockomax Conglomerate
-				agentName = Rockomax Conglomerate
-				deadlineType = Floating
-				expiryType = Floating
-				values = 57947.6882236103,41142858.6387633,31197.114142615,57870.6441064676,32444.997625351,0,9.217199,9,60793.0882236081,0,0,0
-				targetBody = 1
-				centerLatitude = 60.722296793841423
-				centerLongitude = 0.24798088252916059
-				dataName = observational
-				anomalyName = inconsistencies
-				reportName = reports
-				locationName = Kerbin^N
-				focusedSurvey = False
-				targetBand = LOW
-				contextual = False
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 16900
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1234006870
-					wpIndex = 0
-					wpTexture = report
-					wpLatitude = 63.395350556318412
-					wpLongitude = -2.1026442411870314
-					wpLandlocked = False
-					wpNavigationId = 86db03f0-c2da-470f-98d6-b98d926c2e2e
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 19300
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1234006870
-					wpIndex = 1
-					wpTexture = report
-					wpLatitude = 62.819310204186195
-					wpLongitude = 6.9383679456070899
-					wpLandlocked = False
-					wpNavigationId = 4ed438fb-1ae4-42f6-88c0-f19af731a377
-				}
-				PARAM
-				{
-					name = SurveyWaypointParameter
-					state = Incomplete
-					values = 8800,0,3,3,0
-					targetBody = 1
-					actionDescription = Take a crew report
-					experiment = crewReport
-					flightThreshold = 19600
-					band = 2
-					clusterState = MIXED
-					verified = True
-					contextual = False
-					wpSeed = -1234006870
-					wpIndex = 2
-					wpTexture = report
-					wpLatitude = 57.61041737221295
-					wpLongitude = 7.1213608854438419
-					wpLandlocked = False
-					wpNavigationId = 3eef808b-5716-4c93-8c46-cf298290b94b
-				}
-			}
-			CONTRACT
-			{
-				guid = 89402e5d-adf2-485a-b917-711ccc76c529
+				guid = a14c37f1-a260-4d68-9a31-3926e0710f54
 				type = RecoverAsset
 				prestige = 1
-				seed = 2028486533
+				seed = 1175610944
 				state = Offered
 				viewed = Unseen
-				agent = Kerbal Motion LLC
-				agentName = Kerbal Motion LLC
+				agent = Goliath National Products
+				agentName = Goliath National Products
 				deadlineType = Floating
 				expiryType = Floating
-				values = 21600,46008000,29250,66825,29250,0,12,12,24445.3999999977,0,0,0
+				values = 64800,46008000,29250,73507.5015932322,32175.0006973743,0,10.90909,12,67651.1399999977,0,0,0
 				targetBody = 1
-				kerbalName = Angas Kerman
+				kerbalName = Ferman Kerman
 				partName = mk1pod.v2
 				partID = 0
 				recoveryLocation = 1
@@ -2228,7 +2074,7 @@ GAME
 					name = AcquireCrew
 					state = Incomplete
 					values = 7425,0,0,5,0
-					title = Save Angas Kerman
+					title = Save Ferman Kerman
 					winOn = 0
 				}
 				PARAM
@@ -2236,7 +2082,81 @@ GAME
 					name = RecoverKerbal
 					state = Incomplete
 					values = 0,0,0,0,0
-					title = Recover Angas Kerman on Kerbin
+					title = Recover Ferman Kerman on Kerbin
+					failOn = All
+					winOn = All
+				}
+			}
+			CONTRACT
+			{
+				guid = 1e46cc79-1ad6-4a80-9efe-96f9d9fe721d
+				type = RecoverAsset
+				prestige = 0
+				seed = 1175883232
+				state = Offered
+				viewed = Unseen
+				agent = O.M.B. Demolition Enterprises
+				agentName = O.M.B. Demolition Enterprises
+				deadlineType = Floating
+				expiryType = Floating
+				values = 21600,46008000,23400,56132.9974508286,24569.9988842011,0,8.571429,9,24451.1599999977,0,0,0
+				targetBody = 1
+				kerbalName = Isavin Kerman
+				partName = mk1pod.v2
+				partID = 0
+				recoveryLocation = 1
+				recoveryType = 1
+				PARAM
+				{
+					name = AcquireCrew
+					state = Incomplete
+					values = 5940,0,0,4,0
+					title = Save Isavin Kerman
+					winOn = 0
+				}
+				PARAM
+				{
+					name = RecoverKerbal
+					state = Incomplete
+					values = 0,0,0,0,0
+					title = Recover Isavin Kerman on Kerbin
+					failOn = All
+					winOn = All
+				}
+			}
+			CONTRACT
+			{
+				guid = 11eac4d6-3655-42cb-b2f8-58e93b217011
+				type = RecoverAsset
+				prestige = 1
+				seed = 1175883239
+				state = Offered
+				viewed = Unseen
+				agent = Kerbodyne
+				agentName = Kerbodyne
+				deadlineType = Floating
+				expiryType = Floating
+				values = 43200,46008000,29250,66825,29250,0,12,12,46051.1599999977,0,0,0
+				targetBody = 1
+				kerbalName = Harzor Kerman
+				partName = mk1pod.v2
+				partID = 0
+				recoveryLocation = 1
+				recoveryType = 1
+				PARAM
+				{
+					name = AcquireCrew
+					state = Incomplete
+					values = 7425,0,0,5,0
+					title = Save Harzor Kerman
+					winOn = 0
+				}
+				PARAM
+				{
+					name = RecoverKerbal
+					state = Incomplete
+					values = 0,0,0,0,0
+					title = Recover Harzor Kerman on Kerbin
 					failOn = All
 					winOn = All
 				}
@@ -2486,7 +2406,7 @@ GAME
 		scene = 7
 		ScienceAlert_Profiles
 		{
-			cf954fbf-c38c-4c99-a12a-dfa3d6e2e5aa
+			7f425944-ab0c-423a-945d-6bb7875660d8
 			{
 				name = default
 				modified = False
@@ -3506,7 +3426,9 @@ GAME
 			Bill Kerman = TR/Male20.m TR/Orange
 			Bob Kerman = TR/Male50.m TR/Orange
 			Valentina Kerman = TR/Female10.f TR/Orange
-			Angas Kerman = GENERIC GENERIC
+			Ferman Kerman = GENERIC GENERIC
+			Isavin Kerman = GENERIC GENERIC
+			Harzor Kerman = GENERIC GENERIC
 		}
 		ClassSuits
 		{
@@ -3515,7 +3437,7 @@ GAME
 	FLIGHTSTATE
 	{
 		version = 1.12.5
-		UT = 3124.3199999974486
+		UT = 3138.3799999974358
 		activeVessel = 0
 		mapViewFiltering = -1
 		commNetUIModeTracking = Network
@@ -4640,399 +4562,6 @@ GAME
 				}
 			}
 		}
-		VESSEL
-		{
-			pid = dea4254528e04a49ba5e5dff35529387
-			persistentId = 3542768957
-			name = 002 Big Hopper Debris
-			type = Debris
-			sit = LANDED
-			landed = True
-			skipGroundPositioning = False
-			skipGroundPositioningForDroppedPart = False
-			vesselSpawning = True
-			launchedFrom = LaunchPad
-			landedAt = 
-			displaylandedAt = 
-			splashed = False
-			met = 114.13999999989619
-			lct = 2945.6599999976111
-			lastUT = 3059.7999999975073
-			distanceTraveled = 68599.082377428247
-			root = 0
-			lat = 0.14968806634503573
-			lon = -76.249883005153023
-			alt = 300.78867109096609
-			hgt = 0.548984766
-			nrm = 0.78958267,0.0153559446,-0.613452196
-			rot = -0.469523609,0.137285694,0.768753827,0.411968231
-			CoM = 0,0,0
-			stg = 1
-			prst = False
-			ref = 0
-			ctrl = False
-			PQSMin = 2
-			PQSMax = 10
-			GroupOverride = 0
-			OverrideDefault = False,False,False,False
-			OverrideActionControl = 0,0,0,0
-			OverrideAxisControl = 0,0,0,0
-			OverrideGroupNames = ,,,
-			altDispState = DEFAULT
-			cPch = 0
-			cHdg = 0
-			cMod = -1
-			ORBIT
-			{
-				SMA = NaN
-				ECC = 1
-				INC = 89.850311933654979
-				LPE = 90
-				LAN = 335.87382750943198
-				MNA = 0
-				EPH = 3120.0999999974524
-				REF = 1
-				IDENT = Squad/Kerbin
-			}
-			PART
-			{
-				name = Decoupler.1
-				cid = 4293439780
-				uid = 3518049234
-				mid = 2531108351
-				persistentId = 2475296177
-				launchID = 3
-				parent = 0
-				position = 0,0,0
-				rotation = 0,0,0,1.00000024
-				mirror = 1,1,1
-				symMethod = Radial
-				istg = 0
-				resPri = 0
-				dstg = 3
-				sqor = 0
-				sepI = 0
-				sidx = 1
-				attm = 0
-				sameVesselCollision = False
-				srfN = , -1
-				attN = top, -1
-				attN = bottom, -1
-				mass = 0.0399999991
-				shielded = False
-				temp = 326.1339800655627
-				tempExt = 325.85145898033494
-				tempExtUnexp = 326.03901318496895
-				staticPressureAtm = 0.95629560544465519
-				expt = 0.5
-				state = 1
-				PreFailState = 0
-				attached = False
-				autostrutMode = Off
-				rigidAttachment = False
-				flag = Squad/Flags/default
-				rTrf = Decoupler.1
-				modCost = 0
-				modMass = 0
-				moduleVariantName = Basic
-				moduleCargoStackableQuantity = 1
-				EVENTS
-				{
-				}
-				ACTIONS
-				{
-					ToggleSameVesselInteraction
-					{
-						actionGroup = None
-						wasActiveBeforePartWasAdjusted = False
-					}
-					SetSameVesselInteraction
-					{
-						actionGroup = None
-						wasActiveBeforePartWasAdjusted = False
-					}
-					RemoveSameVesselInteraction
-					{
-						actionGroup = None
-						wasActiveBeforePartWasAdjusted = False
-					}
-					AutostrutOff
-					{
-						actionGroup = None
-						active = False
-						wasActiveBeforePartWasAdjusted = False
-					}
-					AutostrutRoot
-					{
-						actionGroup = None
-						active = False
-						wasActiveBeforePartWasAdjusted = False
-					}
-					AutostrutHeaviest
-					{
-						actionGroup = None
-						active = False
-						wasActiveBeforePartWasAdjusted = False
-					}
-					AutostrutGrandparent
-					{
-						actionGroup = None
-						active = False
-						wasActiveBeforePartWasAdjusted = False
-					}
-					ResourcesEnableFlow
-					{
-						actionGroup = None
-						active = False
-						wasActiveBeforePartWasAdjusted = False
-					}
-					ResourcesDisableFlow
-					{
-						actionGroup = None
-						active = False
-						wasActiveBeforePartWasAdjusted = False
-					}
-				}
-				PARTDATA
-				{
-				}
-				MODULE
-				{
-					name = ModuleDecouple
-					isEnabled = True
-					ejectionForcePercent = 100
-					isDecoupled = True
-					stagingEnabled = False
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-						DecoupleAction
-						{
-							actionGroup = None
-							wasActiveBeforePartWasAdjusted = False
-						}
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = ModuleToggleCrossfeed
-					isEnabled = True
-					crossfeedStatus = False
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-						ToggleAction
-						{
-							actionGroup = None
-							wasActiveBeforePartWasAdjusted = False
-						}
-						EnableAction
-						{
-							actionGroup = None
-							wasActiveBeforePartWasAdjusted = False
-						}
-						DisableAction
-						{
-							actionGroup = None
-							wasActiveBeforePartWasAdjusted = False
-						}
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = ModuleTestSubject
-					isEnabled = True
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = ModulePartVariants
-					isEnabled = True
-					useVariantMass = True
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = ModuleCargoPart
-					isEnabled = True
-					packedVolume = 260
-					beingAttached = False
-					beingSettled = False
-					reinitResourcesOnStoreInVessel = False
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = HotSpotModule
-					isEnabled = True
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = KOSNameTag
-					isEnabled = False
-					nameTag = 
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = RSE_Coupler
-					isEnabled = True
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-				MODULE
-				{
-					name = ShipEffectsCollisions
-					isEnabled = True
-					stagingEnabled = True
-					EVENTS
-					{
-					}
-					ACTIONS
-					{
-					}
-					UPGRADESAPPLIED
-					{
-					}
-				}
-			}
-			ACTIONGROUPS
-			{
-				Stage = False, 0
-				Gear = False, 0
-				Light = False, 0
-				RCS = False, 0
-				SAS = False, 0
-				Brakes = False, 2685.65999999785
-				Abort = False, 0
-				Custom01 = False, 0
-				Custom02 = False, 0
-				Custom03 = False, 0
-				Custom04 = False, 0
-				Custom05 = False, 0
-				Custom06 = False, 0
-				Custom07 = False, 0
-				Custom08 = False, 0
-				Custom09 = False, 0
-				Custom10 = False, 0
-			}
-			DISCOVERY
-			{
-				state = -1
-				lastObservedTime = 0
-				lifetime = Infinity
-				refTime = Infinity
-				size = 2
-			}
-			FLIGHTPLAN
-			{
-			}
-			CTRLSTATE
-			{
-				pitch = 0
-				yaw = 0
-				roll = 0
-				trimPitch = 0
-				trimYaw = 0
-				trimRoll = 0
-				mainThrottle = 0
-			}
-			VESSELMODULES
-			{
-				ModularFlightIntegrator
-				{
-				}
-				AxisGroupsModule
-				{
-				}
-				SuspensionLoadBalancer
-				{
-				}
-				AtmoFxModule
-				{
-				}
-				RPMVesselComputer
-				{
-					PERSISTENT_VARS
-					{
-					}
-				}
-				kOSVesselModule
-				{
-				}
-				ShipEffects
-				{
-				}
-				VesselModuleSave
-				{
-				}
-			}
-		}
 	}
 	LoaderInfo
 	{
@@ -5103,7 +4632,7 @@ GAME
 		DockingPortAlignmentIndicator.Unity v6.13.1.0 = True
 		DPAI_RPM v6.13.1.0 = True
 		ModuleDockingNodeNamed v6.13.1.0 = True
-		ParallaxContinued v1.0.0.0 / v1.0.0+0764a1a22113019a57a254ca3550df61bbd3f53b = True
+		ParallaxContinued v1.0.0.0 / v1.0.0+0764a1a22113019a57a254ca3550df61bbd3f53b = False
 		RocketSoundEnhancement.Unity v0.9.13.0 / v0.9.13+2054525a2d361b2b4439f4fcfb554be1a8f9fc72 = True
 		RocketSoundEnhancement v0.9.13.0 / v0.9.13+2054525a2d361b2b4439f4fcfb554be1a8f9fc72 = True
 		scatterer v0.878.0.0 = True
@@ -5173,6 +4702,7 @@ GAME
 		ModuleManager.Physics = True
 		ModuleManager.TechTree = True
 		toolbar-settings.dat = True
+		ParallaxContinued v1.0.0.0 / v1.0.0+c449da19891ae8a39d569d3de0176a8ca16142b3 = True
 	}
 	ROSTER
 	{
@@ -5248,7 +4778,16 @@ GAME
 			}
 			INVENTORY
 			{
+				name = ModuleInventoryPart
+				isEnabled = True
+				stagingEnabled = True
 				inventory = evaChute,evaJetpack
+				EVENTS
+				{
+				}
+				ACTIONS
+				{
+				}
 				STOREDPARTS
 				{
 					STOREDPART
@@ -5264,7 +4803,7 @@ GAME
 							cid = 4294857686
 							uid = 0
 							mid = 0
-							persistentId = 0
+							persistentId = 2291171633
 							launchID = 0
 							parent = 0
 							position = 0,0,0
@@ -5434,7 +4973,7 @@ GAME
 							cid = 4294857760
 							uid = 0
 							mid = 0
-							persistentId = 0
+							persistentId = 869696600
 							launchID = 0
 							parent = 0
 							position = 0,0,0
@@ -5602,6 +5141,9 @@ GAME
 							}
 						}
 					}
+				}
+				UPGRADESAPPLIED
+				{
 				}
 			}
 			CAREER_LOG
@@ -6506,7 +6048,7 @@ GAME
 							cid = 4294857686
 							uid = 0
 							mid = 0
-							persistentId = 945497211
+							persistentId = 2180688860
 							launchID = 0
 							parent = 0
 							position = 0,0,0
@@ -6676,7 +6218,7 @@ GAME
 							cid = 4294857760
 							uid = 0
 							mid = 0
-							persistentId = 3228959632
+							persistentId = 2401642240
 							launchID = 0
 							parent = 0
 							position = 0,0,0
@@ -6866,12 +6408,802 @@ GAME
 		}
 		KERBAL
 		{
-			name = Angas Kerman
+			name = Ferman Kerman
+			gender = Male
+			type = Unowned
+			trait = Engineer
+			brave = 0.60071665
+			dumb = 0.71687758
+			badS = False
+			veteran = False
+			tour = False
+			state = Assigned
+			inactive = False
+			inactiveTimeEnd = 0
+			gExperienced = 0
+			outDueToG = False
+			ToD = 0
+			idx = -1
+			extraXP = 0
+			hasHelmetOn = False
+			hasNeckRingOn = False
+			hasVisorDown = False
+			lightR = 1
+			lightG = 0.5176
+			lightB = 0
+			completedFirstEVA = False
+			suit = Default
+			hero = False
+			INVENTORY
+			{
+				inventory = evaChute,evaJetpack
+				STOREDPARTS
+				{
+					STOREDPART
+					{
+						slotIndex = 0
+						partName = evaChute
+						quantity = 1
+						stackCapacity = 1
+						variantName = 
+						PART
+						{
+							name = evaChute
+							cid = 4294857686
+							uid = 0
+							mid = 0
+							persistentId = 0
+							launchID = 0
+							parent = 0
+							position = 0,0,0
+							rotation = 0,0,0,0
+							mirror = 1,1,1
+							symMethod = Radial
+							istg = 0
+							resPri = 0
+							dstg = 0
+							sqor = -1
+							sepI = 0
+							sidx = -1
+							attm = 0
+							sameVesselCollision = False
+							srfN = None, -1
+							mass = 0.00400000019
+							shielded = False
+							temp = -1
+							tempExt = 0
+							tempExtUnexp = 0
+							staticPressureAtm = 0
+							expt = 0.5
+							state = 0
+							PreFailState = 0
+							attached = True
+							autostrutMode = Off
+							rigidAttachment = False
+							flag = 
+							rTrf = evaChute
+							modCost = 0
+							modMass = 0
+							moduleVariantName = 
+							moduleCargoStackableQuantity = 1
+							EVENTS
+							{
+							}
+							ACTIONS
+							{
+								ToggleSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								SetSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								RemoveSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutOff
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutRoot
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutHeaviest
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutGrandparent
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesEnableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesDisableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+							}
+							PARTDATA
+							{
+							}
+							MODULE
+							{
+								name = ModuleCargoPart
+								isEnabled = True
+								packedVolume = 10
+								beingAttached = False
+								beingSettled = False
+								reinitResourcesOnStoreInVessel = False
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = HotSpotModule
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = KOSNameTag
+								isEnabled = True
+								nameTag = 
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = ShipEffectsCollisions
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+						}
+					}
+					STOREDPART
+					{
+						slotIndex = 1
+						partName = evaJetpack
+						quantity = 1
+						stackCapacity = 1
+						variantName = 
+						PART
+						{
+							name = evaJetpack
+							cid = 4294857760
+							uid = 0
+							mid = 0
+							persistentId = 0
+							launchID = 0
+							parent = 0
+							position = 0,0,0
+							rotation = 0,0,0,0
+							mirror = 1,1,1
+							symMethod = Radial
+							istg = 0
+							resPri = 2
+							dstg = 0
+							sqor = -1
+							sepI = 0
+							sidx = -1
+							attm = 0
+							sameVesselCollision = False
+							srfN = None, -1
+							mass = 0.0199999996
+							shielded = False
+							temp = -1
+							tempExt = 0
+							tempExtUnexp = 0
+							staticPressureAtm = 0
+							expt = 0.5
+							state = 0
+							PreFailState = 0
+							attached = True
+							autostrutMode = Off
+							rigidAttachment = False
+							flag = 
+							rTrf = evaJetpack
+							modCost = 0
+							modMass = 0
+							moduleVariantName = 
+							moduleCargoStackableQuantity = 1
+							EVENTS
+							{
+							}
+							ACTIONS
+							{
+								ToggleSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								SetSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								RemoveSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutOff
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutRoot
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutHeaviest
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutGrandparent
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesEnableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesDisableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+							}
+							PARTDATA
+							{
+							}
+							MODULE
+							{
+								name = ModuleCargoPart
+								isEnabled = True
+								packedVolume = 17
+								beingAttached = False
+								beingSettled = False
+								reinitResourcesOnStoreInVessel = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = HotSpotModule
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = KOSNameTag
+								isEnabled = True
+								nameTag = 
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = ShipEffectsCollisions
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							RESOURCE
+							{
+								name = EVA Propellant
+								amount = 5
+								maxAmount = 5
+								flowState = True
+								isTweakable = False
+								hideFlow = False
+								isVisible = True
+								flowMode = Both
+							}
+						}
+					}
+				}
+			}
+			CAREER_LOG
+			{
+				flight = 0
+			}
+			FLIGHT_LOG
+			{
+				flight = 0
+			}
+		}
+		KERBAL
+		{
+			name = Isavin Kerman
 			gender = Female
 			type = Unowned
+			trait = Engineer
+			brave = 0.0365053974
+			dumb = 0.212818488
+			badS = False
+			veteran = False
+			tour = False
+			state = Assigned
+			inactive = False
+			inactiveTimeEnd = 0
+			gExperienced = 0
+			outDueToG = False
+			ToD = 0
+			idx = -1
+			extraXP = 0
+			hasHelmetOn = False
+			hasNeckRingOn = False
+			hasVisorDown = False
+			lightR = 1
+			lightG = 0.5176
+			lightB = 0
+			completedFirstEVA = False
+			suit = Default
+			hero = False
+			INVENTORY
+			{
+				inventory = evaChute,evaJetpack
+				STOREDPARTS
+				{
+					STOREDPART
+					{
+						slotIndex = 0
+						partName = evaChute
+						quantity = 1
+						stackCapacity = 1
+						variantName = 
+						PART
+						{
+							name = evaChute
+							cid = 4294857686
+							uid = 0
+							mid = 0
+							persistentId = 0
+							launchID = 0
+							parent = 0
+							position = 0,0,0
+							rotation = 0,0,0,0
+							mirror = 1,1,1
+							symMethod = Radial
+							istg = 0
+							resPri = 0
+							dstg = 0
+							sqor = -1
+							sepI = 0
+							sidx = -1
+							attm = 0
+							sameVesselCollision = False
+							srfN = None, -1
+							mass = 0.00400000019
+							shielded = False
+							temp = -1
+							tempExt = 0
+							tempExtUnexp = 0
+							staticPressureAtm = 0
+							expt = 0.5
+							state = 0
+							PreFailState = 0
+							attached = True
+							autostrutMode = Off
+							rigidAttachment = False
+							flag = 
+							rTrf = evaChute
+							modCost = 0
+							modMass = 0
+							moduleVariantName = 
+							moduleCargoStackableQuantity = 1
+							EVENTS
+							{
+							}
+							ACTIONS
+							{
+								ToggleSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								SetSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								RemoveSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutOff
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutRoot
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutHeaviest
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutGrandparent
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesEnableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesDisableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+							}
+							PARTDATA
+							{
+							}
+							MODULE
+							{
+								name = ModuleCargoPart
+								isEnabled = True
+								packedVolume = 10
+								beingAttached = False
+								beingSettled = False
+								reinitResourcesOnStoreInVessel = False
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = HotSpotModule
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = KOSNameTag
+								isEnabled = True
+								nameTag = 
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = ShipEffectsCollisions
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+						}
+					}
+					STOREDPART
+					{
+						slotIndex = 1
+						partName = evaJetpack
+						quantity = 1
+						stackCapacity = 1
+						variantName = 
+						PART
+						{
+							name = evaJetpack
+							cid = 4294857760
+							uid = 0
+							mid = 0
+							persistentId = 0
+							launchID = 0
+							parent = 0
+							position = 0,0,0
+							rotation = 0,0,0,0
+							mirror = 1,1,1
+							symMethod = Radial
+							istg = 0
+							resPri = 2
+							dstg = 0
+							sqor = -1
+							sepI = 0
+							sidx = -1
+							attm = 0
+							sameVesselCollision = False
+							srfN = None, -1
+							mass = 0.0199999996
+							shielded = False
+							temp = -1
+							tempExt = 0
+							tempExtUnexp = 0
+							staticPressureAtm = 0
+							expt = 0.5
+							state = 0
+							PreFailState = 0
+							attached = True
+							autostrutMode = Off
+							rigidAttachment = False
+							flag = 
+							rTrf = evaJetpack
+							modCost = 0
+							modMass = 0
+							moduleVariantName = 
+							moduleCargoStackableQuantity = 1
+							EVENTS
+							{
+							}
+							ACTIONS
+							{
+								ToggleSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								SetSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								RemoveSameVesselInteraction
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutOff
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutRoot
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutHeaviest
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								AutostrutGrandparent
+								{
+									actionGroup = None
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesEnableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+								ResourcesDisableFlow
+								{
+									actionGroup = None
+									active = False
+									wasActiveBeforePartWasAdjusted = False
+								}
+							}
+							PARTDATA
+							{
+							}
+							MODULE
+							{
+								name = ModuleCargoPart
+								isEnabled = True
+								packedVolume = 17
+								beingAttached = False
+								beingSettled = False
+								reinitResourcesOnStoreInVessel = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = HotSpotModule
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = KOSNameTag
+								isEnabled = True
+								nameTag = 
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							MODULE
+							{
+								name = ShipEffectsCollisions
+								isEnabled = True
+								stagingEnabled = True
+								EVENTS
+								{
+								}
+								ACTIONS
+								{
+								}
+								UPGRADESAPPLIED
+								{
+								}
+							}
+							RESOURCE
+							{
+								name = EVA Propellant
+								amount = 5
+								maxAmount = 5
+								flowState = True
+								isTweakable = False
+								hideFlow = False
+								isVisible = True
+								flowMode = Both
+							}
+						}
+					}
+				}
+			}
+			CAREER_LOG
+			{
+				flight = 0
+			}
+			FLIGHT_LOG
+			{
+				flight = 0
+			}
+		}
+		KERBAL
+		{
+			name = Harzor Kerman
+			gender = Male
+			type = Unowned
 			trait = Scientist
-			brave = 0.954353333
-			dumb = 0.414614052
+			brave = 0.367291659
+			dumb = 0.772677481
 			badS = False
 			veteran = False
 			tour = False
@@ -7324,6 +7656,24 @@ GAME
 	{
 		VesselModuleSaveFrameworkVesselModuleSave
 		{
+			c37a443c-0a77-4075-8949-06a6cfd291bb
+			{
+			}
+			04c4ddbf-61d2-4dea-9ef0-285db13177d4
+			{
+			}
+			9eec930b-5944-436a-97ec-827aea0e949c
+			{
+			}
+			dea42545-28e0-4a49-ba5e-5dff35529387
+			{
+			}
+			0b4814ef-4017-4ff1-bccc-f4b2840d5f06
+			{
+			}
+			21709242-c231-412c-a006-00da3be9366a
+			{
+			}
 			cc87949b-88a3-4f6b-a3fb-1f79d0514fc3
 			{
 			}
@@ -7346,9 +7696,6 @@ GAME
 			{
 			}
 			c3ae226c-2d77-4666-9d78-0c2bbc2f59af
-			{
-			}
-			dea42545-28e0-4a49-ba5e-5dff35529387
 			{
 			}
 		}

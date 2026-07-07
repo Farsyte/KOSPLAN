@@ -11,7 +11,7 @@ set go to {
 plan_once({bays off.}).
 plan_hold_brakes("Release Brakes to Launch.").
 plan_once({ time_zero_in(2). }).
-simple_launch().
+plan_launch().
 plan_mission_state("Powered Ascent").
 plan_add({ if verticalspeed<=0 or apoapsis>=h2 return -1.
 lock steering to heading(az,po,0).
