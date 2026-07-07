@@ -11,6 +11,7 @@ the kOS console.
 #+begin_src ks
   import("math").
   import("format").
+  import("persist").
 #+end_src
 
 * format_type:TimeStamp -- format timestamp for printing
