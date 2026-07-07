@@ -1,0 +1,88 @@
+#+PROPERTY: header-args :results none
+#+PROPERTY: header-args :tangle ../../Archive/home/003 Kemini Ib/go.ks
+
+003 Kemini Ib/go.ks -- GO script for the Kemini Ib aka First Orbiter
+
+This script manages the flight of the Kemini Ib, which is
+less simple.
+
+* Import Required Packages
+
+#+begin_src ks
+  import("ascent").
+  import("hold").
+  import("page").
+  import("plan").
+  import("simple").
+  import("stager").
+#+end_src
+
+* Provide a GO function.
+
+This function is executed by IMPORT when it
+finds nothing more specific for this mission.
+
+#+begin_src ks
+  set go to {
+#+end_src
+
+** Start an autostager in the background
+
+#+begin_src ks
+  stager().
+#+end_src
+
+** Define Mission Phases
+
+*** hold on pad until we have thrust, then launch
+
+#+begin_src ks
+  plan_hold_brakes("Release Brakes to Launch").
+  plan_once({ time_zero_in(2). }).
+  plan_launch().
+#+end_src
+
+*** control pitch and heading until apoapsis is high enough
+
+#+begin_src ks
+  plan_mission_state("Powered Ascent").
+  plan_ascent(355,80000).
+#+end_src
+
+*** coast until above atmosphere.
+
+This step exists because some versions of plan_ascent
+release control before reaching space.
+
+#+begin_src ks
+  plan_mission_state("Unpowered Ascent").
+  plan_coast().
+#+end_src
+
+*** circularize at apoapsis.
+
+#+begin_src ks
+  plan_mission_state("Circularizing").
+  plan_apocirc().
+#+end_src
+
+*** gather science in orbit.
+
+#+begin_src ks
+  plan_mission_state("Science Orbit").
+  plan_pdas().
+  plan_hold_brakes().
+#+end_src
+
+*** Perform an aerobraking-to-parachute-landing sequence.
+
+#+begin_src ks
+  plan_aero(1000).
+#+end_src
+
+* Run the Mission, then End the Program.
+
+#+begin_src ks
+  plan_run(). print "program terminated".}.
+#+end_src
+
