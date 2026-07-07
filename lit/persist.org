@@ -24,7 +24,7 @@ RESTRICTIONS:
   These names must be valid kOS SUFFIX names,
   which do not conflict with suffixes of the LEX class.
   These names must be valid Windows filenames.
-  These names must be valid Linux filesnames.
+  These names must be valid Linux filenames.
 
   Strongly suggested these names are a letter,
   followed by zero or more letters and digits.

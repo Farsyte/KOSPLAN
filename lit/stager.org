@@ -26,7 +26,7 @@ just above the faring base to block fuel flow.
 
 *** Launch Escape -- counts as an active engine, do not use.
 
-** Fuel Forwarding Configruations work if they have engines
+** Fuel Forwarding Configurations work if they have engines
 
 To add support for configurations including stages that
 carry fuel but do not have engines, code must be added

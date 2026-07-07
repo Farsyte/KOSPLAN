@@ -7,7 +7,7 @@ This code is FROZEN when the vessel rolls out.
 
 While it is possible for mission code to update the boot
 code or even to select an alternate boot script, nothing
-in KOSPLAN proides any automatic updates to boot code.
+in KOSPLAN provides any automatic updates to boot code.
 
 Responsibilities:
 - Wait until we can safely do stuff.
@@ -132,7 +132,7 @@ connection is reestablished.
 
 ** run from archive
 
-Use FIND to locate the soruce file, then run it.
+Use FIND to locate the source file, then run it.
 
 ERROR HANDLING: It is an engineering error to import a
 package that does not exist, and as such, fail FAST and

@@ -7,7 +7,7 @@ This code is FROZEN when the vessel rolls out.
 
 While it is possible for mission code to update the boot
 code or even to select an alternate boot script, nothing
-in KOSPLAN proides any automatic updates to boot code.
+in KOSPLAN provides any automatic updates to boot code.
 
 Responsibilities:
 - Wait until we can safely do stuff.
@@ -128,7 +128,7 @@ or just by being way out in space beyond our network.
 
 If we have a connection, use FIND to locate the source
 file, and copy it to the root directory of the local
-nonvolatile storage for the procesor.
+nonvolatile storage for the processor.
 
 ERROR HANDLING: It is an engineering error to import a
 package that does not exist, and as such, fail FAST and

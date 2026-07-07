@@ -83,7 +83,7 @@ call TIME_ZERO_IN(10) before doing a ten-second
 countdown. Missions should call TIME_ZERO_IN(0) at the
 instant they are marking as the start of the mission,
 usually at initial main engine ignition or when the
-launch clamps are relased.
+launch clamps are released.
 
 
 #+begin_src ks

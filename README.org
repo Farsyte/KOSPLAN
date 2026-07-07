@@ -1,7 +1,7 @@
 KOSPLAN: Mission Plan Manager for kOS on Kerbal Space Program
 
 This project is intended to be a "green field"
-implementaion of a Mission Plan Manager for the kOS
+implementation of a Mission Plan Manager for the kOS
 add-on for Kerbal Space Program.
 
 * What is a Mission Plan Manager?
@@ -44,7 +44,7 @@ called back until twenty minutes later.
 A mechanism is provided to allow mission plans to
 contain loops and branches.
 
-* What is Persistant Data?
+* What is Persistent Data?
 
 For some missions, the processor might boot up when we
 roll it out onto the launchpad, and keep running until
@@ -74,7 +74,7 @@ processor.
 
 Since we are trying to make code that can be re-used in multiple
 missions, this means we have a library somewhere that has a collection
-of files; and a way to pick the code we want out of the libary so we
+of files; and a way to pick the code we want out of the library so we
 can re-use it.
 
 This applies not only to existing Mission Steps, but to all of the
@@ -162,7 +162,7 @@ coexist in a way that allows efficient extraction of the
 actual code and efficient extraction of documentation.
 
 I do not make "expert" use of the literate programming
-facilites available to me. My usage is much simpler,
+facilities available to me. My usage is much simpler,
 just allowing me to mix documentation and code together
 in one file (in a probably ultimately futile attempt to
 TRY to assure that documentation always matches code),
