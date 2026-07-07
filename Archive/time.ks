@@ -1,5 +1,6 @@
 import("math").
 import("format").
+import("persist").
 set format_type:TimeStamp to {
 parameter val.
 parameter wid is 0.
