@@ -120,7 +120,7 @@ This call iterates through all page layout elements,
 * Periodic Page Update
 
 #+begin_src ks
-  set page_period to 1/10.
+  set page_period to 1/2.
   set page_time to round(time:seconds/page_period)*page_period.
   when page_time <= time:seconds then {
     if abort return false.
