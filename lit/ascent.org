@@ -16,7 +16,7 @@ ascent.ks - ascent path control
 The launch azimuth and destination altitude are taken
 from the "launch_az" and "launch_ap" nonvoltatiles,
 and the code falls back to D and H for defaults should
-those persistant values not be set.
+those persistent values not be set.
 
 #+begin_src ks
   set plan_ascent to { parameter d, h. plan_add({
@@ -24,11 +24,11 @@ those persistant values not be set.
 
 ** Get Azimuth and Apoapsis for the curve.
 
-Uses persistant vessel "launch_az" for the azimuth of
+Uses persistent vessel "launch_az" for the azimuth of
 the commanded steering; if it is not set, then it will
 be set to the "d" parameter.
 
-Uses persistant vessel "launch_ap" for the apoapsis
+Uses persistent vessel "launch_ap" for the apoapsis
 when generating the gravity turn; if it is not set, then
 it will be set to the "h" parameter.
 

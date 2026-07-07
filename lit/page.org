@@ -132,7 +132,7 @@ This call iterates through all page layout elements,
 * Page List Initialization
 
 Note that other files might append additional elements
-to the page list. The mission is respoinsible for calling
+to the page list. The mission is responsible for calling
 page_init
 
 ** Row 0: Universal Time

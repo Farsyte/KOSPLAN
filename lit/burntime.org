@@ -32,7 +32,7 @@ the CURRENT state of the vessel how long it will take at
 100% throttle to finish that sized burn.
 
 
-FOR REFERNCE: the formula for the TRIVIAL estimate is
+FOR REFERENCE: the formula for the TRIVIAL estimate is
     ΔT = ΔV * mass / availablethrust
 and the usual condition, "if ΔT<1/1000 this is trival" can
 be written to avoid the divide-by-zero:
