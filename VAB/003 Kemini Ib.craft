@@ -16,7 +16,7 @@ PART
 {
 	part = mk1pod.v2_4292733946
 	partName = Part
-	persistentId = 155745185
+	persistentId = 44075176
 	pos = 1.35795526E-05,12.4597855,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 1.35795526E-05,12.4597855,-4.17923002E-06
@@ -1160,7 +1160,7 @@ PART
 {
 	part = HeatShield1_4292730768
 	partName = Part
-	persistentId = 733468662
+	persistentId = 3876813417
 	pos = 1.35795526E-05,12.0327473,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,-0.427038193,0
@@ -3325,7 +3325,7 @@ PART
 {
 	part = Decoupler.1_4292696660
 	partName = Part
-	persistentId = 3849715246
+	persistentId = 2492997196
 	pos = 1.35795526E-05,8.68993568,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,-0.867810249,0
@@ -3579,7 +3579,7 @@ PART
 {
 	part = fuelTank_4292675890
 	partName = Part
-	persistentId = 4041327919
+	persistentId = 3612558971
 	pos = 1.35795526E-05,7.65821075,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,-1.03172493,0
@@ -3771,7 +3771,7 @@ PART
 {
 	part = fuelTank_4292603760
 	partName = Part
-	persistentId = 480182883
+	persistentId = 2697492044
 	pos = 1.35795526E-05,5.83320999,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,-1.82500076,0
@@ -3963,7 +3963,7 @@ PART
 {
 	part = fuelTank_4292675390
 	partName = Part
-	persistentId = 970857467
+	persistentId = 2112889509
 	pos = 1.35795526E-05,3.86975861,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,1.96345139,0
@@ -4161,7 +4161,7 @@ PART
 {
 	part = liquidEngine2.v2_4292690838
 	partName = Part
-	persistentId = 3593032351
+	persistentId = 2426772506
 	pos = 1.35795526E-05,2.95725822,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,-0.912500381,0
@@ -4567,7 +4567,7 @@ PART
 {
 	part = basicFin_4292671766
 	partName = Part
-	persistentId = 1956599166
+	persistentId = 205628775
 	pos = 0.432948053,3.05890274,-0.432938546
 	attPos = 0,0,0
 	attPos0 = 0.432934433,-0.810855865,-0.432934344
@@ -4738,7 +4738,7 @@ PART
 {
 	part = basicFin_4292671108
 	partName = Part
-	persistentId = 3623710933
+	persistentId = 2577889834
 	pos = -0.432920635,3.05890274,-0.432938516
 	attPos = 0,0,0
 	attPos0 = -0.432934225,-0.810855865,-0.432934344
@@ -4909,7 +4909,7 @@ PART
 {
 	part = basicFin_4292671054
 	partName = Part
-	persistentId = 1626668214
+	persistentId = 3021333920
 	pos = -0.432920724,3.05890274,0.432930171
 	attPos = 0,0,0
 	attPos0 = -0.432934314,-0.810855865,0.432934344
@@ -5080,7 +5080,7 @@ PART
 {
 	part = basicFin_4292671000
 	partName = Part
-	persistentId = 1056697090
+	persistentId = 3896591366
 	pos = 0.432947934,3.05890274,0.432930142
 	attPos = 0,0,0
 	attPos0 = 0.432934344,-0.810855865,0.432934314
@@ -5251,7 +5251,7 @@ PART
 {
 	part = radialDecoupler_4292674090
 	partName = Part
-	persistentId = 3731181737
+	persistentId = 2069335015
 	pos = -0.615507185,3.48342896,-4.13452653E-06
 	attPos = 0,-0.710536957,0
 	attPos0 = -0.615520775,0.324207306,4.47034836E-08
@@ -5492,7 +5492,7 @@ PART
 {
 	part = solidBooster.v2_4292669076
 	partName = Part
-	persistentId = 381266395
+	persistentId = 366514606
 	pos = -1.40210748,2.82310295,-4.00041608E-06
 	attPos = -3.57627869E-07,-0.645116806,2.08616257E-07
 	attPos0 = -0.786599934,-0.015209198,-7.4505806E-08
@@ -5826,7 +5826,7 @@ PART
 {
 	part = noseCone_4292609556
 	partName = Part
-	persistentId = 992686762
+	persistentId = 4111823851
 	pos = -1.40210748,4.10494041,-4.00041608E-06
 	attPos = 0,0,0
 	attPos0 = 2.98023259E-08,1.28183746,-1.42108547E-14
@@ -5996,7 +5996,7 @@ PART
 {
 	part = radialDecoupler_4292669184
 	partName = Part
-	persistentId = 3225385454
+	persistentId = 2375783127
 	pos = 0.615534425,3.48342896,-4.26863699E-06
 	attPos = 0,-0.710536957,0
 	attPos0 = 0.615520835,0.324207306,-8.94069672E-08
@@ -6237,7 +6237,7 @@ PART
 {
 	part = solidBooster.v2_4292663222
 	partName = Part
-	persistentId = 2878425868
+	persistentId = 313297722
 	pos = 1.40213466,2.82310295,-4.62626485E-06
 	attPos = -1.1920929E-07,-0.645116806,4.17232513E-07
 	attPos0 = -0.786600113,-0.015209198,-1.1920929E-07
@@ -6563,7 +6563,7 @@ PART
 {
 	part = noseCone_4292609304
 	partName = Part
-	persistentId = 1277469271
+	persistentId = 24357135
 	pos = 1.40213466,4.10494041,-4.62626485E-06
 	attPos = 0,0,0
 	attPos0 = 0,1.28183746,-1.1385008E-14
@@ -6897,7 +6897,7 @@ PART
 {
 	part = KR-2042_4293189690
 	partName = Part
-	persistentId = 3140393552
+	persistentId = 764462240
 	pos = 1.35795526E-05,13.3831625,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,0.18100071,0
@@ -7254,7 +7254,7 @@ PART
 {
 	part = parachuteSingle_4292732248
 	partName = Part
-	persistentId = 371891468
+	persistentId = 356485730
 	pos = 1.35795526E-05,13.3952436,-4.17923002E-06
 	attPos = 0,0,0
 	attPos0 = 0,0.0120811462,0
